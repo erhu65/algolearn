@@ -177,7 +177,7 @@ export default function Module() {
       <Section sid="simulator">
         {trace ? (
           meta.simulator === "stack" ? <StackSim />
-          meta.simulator === "bubble" ? <ArraySim />
+            : meta.simulator === "bubble" ? <ArraySim />
             : meta.simulator === "bfsdfs" ? <GraphTraverseSim />
             : <DijkstraSim />
         ) : (
