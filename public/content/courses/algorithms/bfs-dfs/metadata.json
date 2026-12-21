@@ -1,0 +1,24 @@
+{
+  "id": "bfs-dfs",
+  "title": "BFS vs DFS: Two Traversals on One Map",
+  "title_zh": "BFS vs DFS：同一張地圖的兩種走法",
+  "category": "algorithms",
+  "difficulty": "beginner",
+  "source_video": "https://www.youtube.com/watch?v=7FAqNjrdDn4",
+  "video_title": "BFS vs DFS:同一張地圖的兩種走法|演算法動畫",
+  "channel": "無聲之響",
+  "tags": ["graph", "traversal", "bfs", "dfs", "queue", "stack", "backtracking"],
+  "prerequisites": ["graph-basics", "queue", "stack"],
+  "simulator": "graph",
+  "learning_objectives": [
+    "說明 BFS 用 queue、DFS 用 stack 的差異，以及 FIFO/LIFO 如何決定拜訪順序",
+    "手跑同一張圖上 BFS 與 DFS 的完整拜訪順序",
+    "理解 BFS 在无權圖保證最短路徑、DFS 保證徹底探索的原因",
+    "分析两者的時間／空間複雜度並说出各自適用場景",
+    "用 Python 與 JavaScript 實作 BFS 與 DFS（含迭代式 DFS）"
+  ],
+  "sections": ["video", "objectives", "concepts", "algorithm", "simulator", "lab", "complexity", "knowledge", "quiz", "notes", "further"],
+  "assets": {"example_py": "bfs_dfs.py", "example_js": "bfs_dfs.js"},
+  "created_at": "2026-12-21",
+  "updated_at": "2026-12-21"
+}

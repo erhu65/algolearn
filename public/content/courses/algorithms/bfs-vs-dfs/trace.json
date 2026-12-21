@@ -1,0 +1,566 @@
+{
+ "kind": "graph-traversal",
+ "algorithm": "bfs-vs-dfs",
+ "version": 2,
+ "graph": {
+  "nodes": [
+   {
+    "id": "A",
+    "x": 38,
+    "y": 241
+   },
+   {
+    "id": "C",
+    "x": 153,
+    "y": 353
+   },
+   {
+    "id": "B",
+    "x": 224,
+    "y": 205
+   },
+   {
+    "id": "E",
+    "x": 358,
+    "y": 146
+   },
+   {
+    "id": "D",
+    "x": 467,
+    "y": 288
+   },
+   {
+    "id": "F",
+    "x": 403,
+    "y": 39
+   },
+   {
+    "id": "G",
+    "x": 614,
+    "y": 230
+   }
+  ],
+  "edges": [
+   {
+    "u": "A",
+    "v": "B",
+    "w": 1
+   },
+   {
+    "u": "A",
+    "v": "C",
+    "w": 1
+   },
+   {
+    "u": "B",
+    "v": "C",
+    "w": 1
+   },
+   {
+    "u": "B",
+    "v": "E",
+    "w": 1
+   },
+   {
+    "u": "B",
+    "v": "D",
+    "w": 1
+   },
+   {
+    "u": "C",
+    "v": "E",
+    "w": 1
+   },
+   {
+    "u": "E",
+    "v": "G",
+    "w": 1
+   },
+   {
+    "u": "E",
+    "v": "F",
+    "w": 1
+   },
+   {
+    "u": "D",
+    "v": "E",
+    "w": 1
+   },
+   {
+    "u": "D",
+    "v": "G",
+    "w": 1
+   },
+   {
+    "u": "D",
+    "v": "F",
+    "w": 1
+   }
+  ]
+ },
+ "start": "A",
+ "steps": [
+  {
+   "id": 0,
+   "phase": 1,
+   "action": "init",
+   "action_zh": "入列",
+   "narration": "起點 A 入 queue",
+   "why": "queue 是 BFS 的 frontier：先入先出，保證一圈圈層次擴散",
+   "result": "queue = [A]",
+   "remember": "BFS 用 queue 管理 frontier",
+   "concept": "queue",
+   "node": null,
+   "frontier": [
+    "A"
+   ],
+   "visited": [
+    "A"
+   ]
+  },
+  {
+   "id": 1,
+   "phase": 1,
+   "action": "pop",
+   "action_zh": "pops 展開",
+   "narration": "pops A，鄰居 B、C 依序入列",
+   "why": "queue 頭部是最早入列者＝離起點最近的未展開節點",
+   "result": "發現順序 += A；queue = B、C",
+   "remember": "BFS 發現順序＝層次順序（距離 0,1,2,…）",
+   "concept": "queue",
+   "node": "A",
+   "frontier": [
+    "B",
+    "C"
+   ],
+   "visited": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": 2,
+   "phase": 1,
+   "action": "pop",
+   "action_zh": "pops 展開",
+   "narration": "pops B，鄰居 E、D 依序入列",
+   "why": "queue 頭部是最早入列者＝離起點最近的未展開節點",
+   "result": "發現順序 += B；queue = C、E、D",
+   "remember": "BFS 發現順序＝層次順序（距離 0,1,2,…）",
+   "concept": "queue",
+   "node": "B",
+   "frontier": [
+    "C",
+    "E",
+    "D"
+   ],
+   "visited": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "D"
+   ]
+  },
+  {
+   "id": 3,
+   "phase": 1,
+   "action": "pop",
+   "action_zh": "pops 展開",
+   "narration": "pops C，鄰居皆已拜訪",
+   "why": "queue 頭部是最早入列者＝離起點最近的未展開節點",
+   "result": "發現順序 += C；queue = E、D",
+   "remember": "BFS 發現順序＝層次順序（距離 0,1,2,…）",
+   "concept": "queue",
+   "node": "C",
+   "frontier": [
+    "E",
+    "D"
+   ],
+   "visited": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "D"
+   ]
+  },
+  {
+   "id": 4,
+   "phase": 1,
+   "action": "pop",
+   "action_zh": "pops 展開",
+   "narration": "pops E，鄰居 G、F 依序入列",
+   "why": "queue 頭部是最早入列者＝離起點最近的未展開節點",
+   "result": "發現順序 += E；queue = D、G、F",
+   "remember": "BFS 發現順序＝層次順序（距離 0,1,2,…）",
+   "concept": "queue",
+   "node": "E",
+   "frontier": [
+    "D",
+    "G",
+    "F"
+   ],
+   "visited": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "D",
+    "G",
+    "F"
+   ]
+  },
+  {
+   "id": 5,
+   "phase": 1,
+   "action": "pop",
+   "action_zh": "pops 展開",
+   "narration": "pops D，鄰居皆已拜訪",
+   "why": "queue 頭部是最早入列者＝離起點最近的未展開節點",
+   "result": "發現順序 += D；queue = G、F",
+   "remember": "BFS 發現順序＝層次順序（距離 0,1,2,…）",
+   "concept": "queue",
+   "node": "D",
+   "frontier": [
+    "G",
+    "F"
+   ],
+   "visited": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "D",
+    "G",
+    "F"
+   ]
+  },
+  {
+   "id": 6,
+   "phase": 1,
+   "action": "pop",
+   "action_zh": "pops 展開",
+   "narration": "pops G，鄰居皆已拜訪",
+   "why": "queue 頭部是最早入列者＝離起點最近的未展開節點",
+   "result": "發現順序 += G；queue = F",
+   "remember": "BFS 發現順序＝層次順序（距離 0,1,2,…）",
+   "concept": "queue",
+   "node": "G",
+   "frontier": [
+    "F"
+   ],
+   "visited": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "D",
+    "G",
+    "F"
+   ]
+  },
+  {
+   "id": 7,
+   "phase": 1,
+   "action": "pop",
+   "action_zh": "pops 展開",
+   "narration": "pops F，鄰居皆已拜訪",
+   "why": "queue 頭部是最早入列者＝離起點最近的未展開節點",
+   "result": "發現順序 += F；queue 空",
+   "remember": "BFS 發現順序＝層次順序（距離 0,1,2,…）",
+   "concept": "queue",
+   "node": "F",
+   "frontier": [],
+   "visited": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "D",
+    "G",
+    "F"
+   ]
+  },
+  {
+   "id": 8,
+   "phase": 1,
+   "action": "done",
+   "action_zh": "完成",
+   "narration": "queue 空：BFS 結束",
+   "why": "所有可達節點都已展開",
+   "result": "發現順序：A→B→C→E→D→G→F",
+   "remember": "BFS 保證無權最短路徑：第一次到達即最短",
+   "concept": "queue",
+   "node": null,
+   "frontier": [],
+   "visited": [
+    "A",
+    "B",
+    "C",
+    "E",
+    "D",
+    "G",
+    "F"
+   ]
+  },
+  {
+   "id": 9,
+   "phase": 2,
+   "action": "init",
+   "action_zh": "入棧",
+   "narration": "換 DFS：起點 A 入 stack",
+   "why": "stack 是 DFS 的 frontier：後入先出，一條路走到底",
+   "result": "stack = [A]",
+   "remember": "DFS 用 stack（或遞迴）管理 frontier",
+   "concept": "stack",
+   "node": null,
+   "frontier": [
+    "A"
+   ],
+   "visited": [
+    "A"
+   ]
+  },
+  {
+   "id": 10,
+   "phase": 2,
+   "action": "pop",
+   "action_zh": "pops 展開",
+   "narration": "pops A，反推 B、C 入棧",
+   "why": "stack 頂部是最新發現的分岔＝優先展開",
+   "result": "發現順序 += A；stack（底→頂）= C、B",
+   "remember": "DFS 發現順序＝分岔深度順序，不保證最短路",
+   "concept": "stack",
+   "node": "A",
+   "frontier": [
+    "C",
+    "B"
+   ],
+   "visited": [
+    "A",
+    "C",
+    "B"
+   ]
+  },
+  {
+   "id": 11,
+   "phase": 2,
+   "action": "pop",
+   "action_zh": "pops 展開",
+   "narration": "pops B，反推 E、D 入棧",
+   "why": "stack 頂部是最新發現的分岔＝優先展開",
+   "result": "發現順序 += B；stack（底→頂）= C、D、E",
+   "remember": "DFS 發現順序＝分岔深度順序，不保證最短路",
+   "concept": "stack",
+   "node": "B",
+   "frontier": [
+    "C",
+    "D",
+    "E"
+   ],
+   "visited": [
+    "A",
+    "C",
+    "B",
+    "D",
+    "E"
+   ]
+  },
+  {
+   "id": 12,
+   "phase": 2,
+   "action": "pop",
+   "action_zh": "pops 展開",
+   "narration": "pops E，反推 G、F 入棧",
+   "why": "stack 頂部是最新發現的分岔＝優先展開",
+   "result": "發現順序 += E；stack（底→頂）= C、D、F、G",
+   "remember": "DFS 發現順序＝分岔深度順序，不保證最短路",
+   "concept": "stack",
+   "node": "E",
+   "frontier": [
+    "C",
+    "D",
+    "F",
+    "G"
+   ],
+   "visited": [
+    "A",
+    "C",
+    "B",
+    "D",
+    "E",
+    "F",
+    "G"
+   ]
+  },
+  {
+   "id": 13,
+   "phase": 2,
+   "action": "pop",
+   "action_zh": "pops 展開",
+   "narration": "pops G，撞牆：無未拜訪鄰居，回溯",
+   "why": "stack 頂部是最新發現的分岔＝優先展開",
+   "result": "發現順序 += G；stack（底→頂）= C、D、F",
+   "remember": "DFS 發現順序＝分岔深度順序，不保證最短路",
+   "concept": "stack",
+   "node": "G",
+   "frontier": [
+    "C",
+    "D",
+    "F"
+   ],
+   "visited": [
+    "A",
+    "C",
+    "B",
+    "D",
+    "E",
+    "F",
+    "G"
+   ]
+  },
+  {
+   "id": 14,
+   "phase": 2,
+   "action": "pop",
+   "action_zh": "pops 展開",
+   "narration": "pops F，撞牆：無未拜訪鄰居，回溯",
+   "why": "stack 頂部是最新發現的分岔＝優先展開",
+   "result": "發現順序 += F；stack（底→頂）= C、D",
+   "remember": "DFS 發現順序＝分岔深度順序，不保證最短路",
+   "concept": "stack",
+   "node": "F",
+   "frontier": [
+    "C",
+    "D"
+   ],
+   "visited": [
+    "A",
+    "C",
+    "B",
+    "D",
+    "E",
+    "F",
+    "G"
+   ]
+  },
+  {
+   "id": 15,
+   "phase": 2,
+   "action": "pop",
+   "action_zh": "pops 展開",
+   "narration": "pops D，撞牆：無未拜訪鄰居，回溯",
+   "why": "stack 頂部是最新發現的分岔＝優先展開",
+   "result": "發現順序 += D；stack（底→頂）= C",
+   "remember": "DFS 發現順序＝分岔深度順序，不保證最短路",
+   "concept": "stack",
+   "node": "D",
+   "frontier": [
+    "C"
+   ],
+   "visited": [
+    "A",
+    "C",
+    "B",
+    "D",
+    "E",
+    "F",
+    "G"
+   ]
+  },
+  {
+   "id": 16,
+   "phase": 2,
+   "action": "pop",
+   "action_zh": "pops 展開",
+   "narration": "pops C，撞牆：無未拜訪鄰居，回溯",
+   "why": "stack 頂部是最新發現的分岔＝優先展開",
+   "result": "發現順序 += C；stack 空",
+   "remember": "DFS 發現順序＝分岔深度順序，不保證最短路",
+   "concept": "stack",
+   "node": "C",
+   "frontier": [],
+   "visited": [
+    "A",
+    "C",
+    "B",
+    "D",
+    "E",
+    "F",
+    "G"
+   ]
+  },
+  {
+   "id": 17,
+   "phase": 2,
+   "action": "done",
+   "action_zh": "完成",
+   "narration": "stack 空：DFS 結束",
+   "why": "所有可達節點都已拜訪",
+   "result": "發現順序：A→C→B→D→E→F→G",
+   "remember": "同一張圖、只有 frontier 結構不同，順序就完全不同",
+   "concept": "stack",
+   "node": null,
+   "frontier": [],
+   "visited": [
+    "A",
+    "C",
+    "B",
+    "D",
+    "E",
+    "F",
+    "G"
+   ]
+  }
+ ],
+ "passes": [
+  {
+   "phase": 1,
+   "title": "BFS 層次擴散",
+   "points": [
+    "queue FIFO → 距離 k 的節點先於 k+1 展開",
+    "發現順序即層次順序",
+    "第一次到達目標＝無權最短路徑"
+   ]
+  },
+  {
+   "phase": 2,
+   "title": "DFS 一路到底",
+   "points": [
+    "stack LIFO → 最新分岔優先展開",
+    "撞牆回溯、徹底探索",
+    "適合连通分量／拓撲／枚舉所有路徑"
+   ]
+  }
+ ],
+ "predictions": [
+  {
+   "after": 1,
+   "question": "BFS pops A 之後，queue（頭→尾）內容是？",
+   "options": [
+    "B、C",
+    "C、B",
+    "A、B、C",
+    "空"
+   ],
+   "answer": 0,
+   "explain": "A 的鄰居依 Adj 順序 B、C 入列；queue 頭→尾＝[B,C]。",
+   "misconception": "把 queue 當 stack 用"
+  },
+  {
+   "after": 10,
+   "question": "DFS pops A 之後，stack（底→頂）內容是？",
+   "options": [
+    "C、B",
+    "B、C",
+    "A",
+    "B"
+   ],
+   "answer": 0,
+   "explain": "反推入棧：先壓 C 再壓 B，頂部 B 下一個被 pops。",
+   "misconception": "忘記反推導致順序顛倒"
+  }
+ ]
+}

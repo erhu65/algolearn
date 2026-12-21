@@ -1,0 +1,7 @@
+{
+  "mermaid": "graph TD\n  tr[\"图遍历 traversal\"] --> bfs[\"BFS 广度优先\"]\n  tr --> dfs[\"DFS 深度优先\"]\n  bfs --> q[\"Queue FIFO\"]\n  dfs --> s[\"Stack LIFO / 递迴\"]\n  bfs --> lv[\"层次扩散：无权最短路\"]\n  dfs --> bt[\"回溯：连通分量/拓扑/枚举\"]\n  tr --> vis[\"visited 标记\"]\n  q --> mem[\"空间≈图宽度\"]\n  s --> mem2[\"空间≈图深度\"]\n",
+  "clicks": [
+    { "label": "BFS 广度优先", "href": "https://www.youtube.com/watch?v=7FAqNjrdDn4" },
+    { "label": "图遍历 traversal", "href": "https://en.wikipedia.org/wiki/Tree_traversal" }
+  ]
+}

@@ -8,6 +8,7 @@ import MdDoc from "../components/MdDoc";
 import VideoEmbed from "../components/VideoEmbed";
 import DijkstraSim from "../components/DijkstraSim";
 import ArraySim from "../components/ArraySim";
+import GraphTraverseSim from "../components/GraphTraverseSim";
 import SynchronizedCode from "../components/SynchronizedCode";
 import QuizBlock from "../components/QuizBlock";
 import KnowledgeGraph from "../components/KnowledgeGraph";
@@ -174,7 +175,9 @@ export default function Module() {
       </Section>
       <Section sid="simulator">
         {trace ? (
-          meta.simulator === "bubble" ? <ArraySim /> : <DijkstraSim />
+          meta.simulator === "bubble" ? <ArraySim />
+            : meta.simulator === "bfsdfs" ? <GraphTraverseSim />
+            : <DijkstraSim />
         ) : (
           <p className="text-sm text-slate-500">本課尚無互動模擬器。</p>
         )}

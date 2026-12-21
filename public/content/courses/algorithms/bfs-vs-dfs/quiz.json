@@ -1,0 +1,56 @@
+[
+  {
+    "id": "q1",
+    "type": "mc",
+    "difficulty": "beginner",
+    "question": "BFS 用什么資料結構管理 frontier？",
+    "options": ["Stack", "Queue", "Heap", "Hash table"],
+    "answer": "B",
+    "explain": "FIFO 的 queue 保证层次扩散：先入列的先被展开。"
+  },
+  {
+    "id": "q2",
+    "type": "mc",
+    "difficulty": "beginner",
+    "question": "DFS「一条路走到底、撞墙回溯」靠什么实现？",
+    "options": ["Queue 或递迴/Stack", "Heap", "排序阵列", "随机数"],
+    "answer": "A",
+    "explain": "LIFO 的 stack（或递迴 call stack）让最新发现的分岔优先被展开。"
+  },
+  {
+    "id": "q3",
+    "type": "tf",
+    "difficulty": "intermediate",
+    "question": "BFS 在「带权图」上仍保证找到最短路徑。",
+    "options": [],
+    "answer": false,
+    "explain": "BFS 只保证无权图（每边成本相同）的最短路；带权要用 Dijkstra。"
+  },
+  {
+    "id": "q4",
+    "type": "trace",
+    "difficulty": "beginner",
+    "question": "本課圖从 A 起 BFS 的拜訪顺序（逗号分隔）？",
+    "options": [],
+    "answer": "A,B,C,E,D,G,F",
+    "explain": "层次顺序：距离 0 的 A；距离 1 的 B,C；距离 2 的 E,D,G,F（依展开顺序）。"
+  },
+  {
+    "id": "q5",
+    "type": "mc",
+    "difficulty": "intermediate",
+    "question": "为什么遍歷一定要 visited 标记？",
+    "options": ["加速运行", "避免重复拜訪与无穷迴圈", "节省记忆体", "让顺序变漂亮"],
+    "answer": "B",
+    "explain": "图有环时不标记会无限绕圈；同一节点重复入列也会让 queue/stack 爆炸。"
+  },
+  {
+    "id": "q6",
+    "type": "mc",
+    "difficulty": "advanced",
+    "question": "求连通分量与拓扑排序，最适合用？",
+    "options": ["BFS", "DFS", "Dijkstra", "Bubble Sort"],
+    "answer": "B",
+    "explain": "DFS 的「一路到底再回溯」天然适合分量划分与后序排序（拓扑排序的逆后序）。"
+  }
+]

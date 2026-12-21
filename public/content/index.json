@@ -18,5 +18,15 @@
     "tags": ["sorting", "array", "comparison", "swap", "in-place", "stable"],
     "description": "相鄰比較＋交換，较大元素一轮轮浮到末端。O(n²) 但教学最重要的排序：不变量、稳定性、提前结束优化。",
     "path": "algorithms/bubble-sort"
+  },
+  {
+    "id": "bfs-vs-dfs",
+    "category": "algorithms",
+    "title": "BFS vs DFS: Graph Traversal",
+    "title_zh": "BFS vs DFS：同一張地圖的兩種走法",
+    "difficulty": "beginner",
+    "tags": ["graph", "traversal", "bfs", "dfs", "queue", "stack"],
+    "description": "同一張圖、只有 frontier 結構不同：BFS 用 queue 一圈圈擴散（無權最短路），DFS 用 stack 一条路走到底（连通/拓扑/回溯）。双模式模拟器看 queue/stack 即時內容。",
+    "path": "algorithms/bfs-vs-dfs"
   }
 ]
