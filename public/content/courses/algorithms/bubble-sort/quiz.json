@@ -1,0 +1,56 @@
+[
+  {
+    "id": "q1",
+    "type": "mc",
+    "difficulty": "beginner",
+    "question": "氣泡排序名稱的由來是？",
+    "options": ["交换时声音像气泡", "较大元素像气泡一样一轮轮浮到末端", "使用气泡内存", "演算法发明人叫气泡"],
+    "answer": "B",
+    "explain": "每轮相邻交换把当前最大值推到末端，看起来像气泡上浮；较小元素相对下沉。"
+  },
+  {
+    "id": "q2",
+    "type": "mc",
+    "difficulty": "beginner",
+    "question": "氣泡排序最坏情况时间复杂度？",
+    "options": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"],
+    "answer": "C",
+    "explain": "完全逆序时每轮跑满比较：n+(n-1)+…+1 = n(n-1)/2 = Θ(n²)。"
+  },
+  {
+    "id": "q3",
+    "type": "tf",
+    "difficulty": "intermediate",
+    "question": "氣泡排序是稳定（stable）排序。",
+    "options": [],
+    "answer": true,
+    "explain": "只在严格逆序 A[j] > A[j+1] 时交换，相等元素不交换 → 相对顺序保持 → 稳定。"
+  },
+  {
+    "id": "q4",
+    "type": "trace",
+    "difficulty": "intermediate",
+    "question": "[5,1,4,2,8] 第一輪結束後的陣列（逗號分隔）？",
+    "options": [],
+    "answer": "1,4,2,5,8",
+    "explain": "第一輪三次交换：5↔1、5↔4、5↔2，最大值 8 原位不动就位。"
+  },
+  {
+    "id": "q5",
+    "type": "mc",
+    "difficulty": "intermediate",
+    "question": "[5,1,4,2,8] 用带提前结束优化的氣泡排序，总交换次数？",
+    "options": ["3", "4", "5", "6"],
+    "answer": "B",
+    "explain": "第一輪 3 次＋第二輪 1 次＝4；第三輪無交换提前结束。"
+  },
+  {
+    "id": "q6",
+    "type": "mc",
+    "difficulty": "advanced",
+    "question": "带提前结束优化时，已有序输入的最佳时间复杂度？",
+    "options": ["O(1)", "O(n)", "O(n log n)", "O(n²)"],
+    "answer": "B",
+    "explain": "第一轮 n-1 次比较发现无交换 → flag 未设 → break → Θ(n)。"
+  }
+]

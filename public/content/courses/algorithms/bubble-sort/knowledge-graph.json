@@ -1,0 +1,7 @@
+{
+  "mermaid": "graph TD\n  bs[\"氣泡排序\"] --> cmp[\"相邻比较\"]\n  cmp --> swap[\"相邻交换\"]\n  bs --> pass[\"轮次与不变量\"]\n  pass --> inv[\"循环不变量：轮末最大值就位\"]\n  bs --> stable[\"稳定排序\"]\n  bs --> inplace[\"原地 O(1) 空间\"]\n  bs --> opt[\"提前结束优化\"]\n  cmp --> cnt[\"比较次数 n(n-1)/2\"]\n  bs --> ins[\"插入排序（对照）\"]\n  bs --> sel[\"选择排序（对照）\"]\n  bs --> quick[\"快速排序（对照）\"]\n  bs --> merge[\"合并排序（对照）\"]\n",
+  "clicks": [
+    { "label": "氣泡排序", "href": "https://youtu.be/4YgXN4DgXEI" },
+    { "label": "循环不变量", "href": "https://en.wikipedia.org/wiki/Bubble_sort" }
+  ]
+}

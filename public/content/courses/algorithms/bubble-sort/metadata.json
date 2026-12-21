@@ -1,0 +1,45 @@
+{
+  "id": "bubble-sort",
+  "title": "Bubble Sort",
+  "title_zh": "氣泡排序",
+  "category": "algorithms",
+  "difficulty": "beginner",
+  "source_video": "https://youtu.be/4YgXN4DgXEI",
+  "video_title": "氣泡排序 Bubble Sort:為什麼它叫氣泡?|演算法動畫",
+  "channel": "無聲之響",
+  "tags": [
+    "sorting",
+    "array",
+    "comparison",
+    "swap",
+    "in-place",
+    "stable"
+  ],
+  "prerequisites": [
+    "array-basics"
+  ],
+  "simulator": "bubble",
+  "learning_objectives": [
+    "說明氣泡排序的比較與交換機制，以及「氣泡」名稱的由來",
+    "手跑每一輪 pass 的比較／交換過程並写出每輪結果",
+    "理解 why O(n²)：比較次數的等差級數推導",
+    "理解 stable（稳定）排序的意義與氣泡排序為何稳定",
+    "用 Python 與 JavaScript 實作氣泡排序（含提前結束優化）"
+  ],
+  "sections": [
+    "video",
+    "objectives",
+    "concepts",
+    "algorithm",
+    "simulator",
+    "lab",
+    "complexity",
+    "knowledge",
+    "quiz",
+    "notes",
+    "further"
+  ],
+  "assets": {},
+  "created_at": "2026-12-21",
+  "updated_at": "2026-12-21"
+}

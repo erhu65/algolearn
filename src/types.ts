@@ -4,6 +4,7 @@ export interface ModuleMeta {
   title_zh: string;
   category: string;
   difficulty: "beginner" | "intermediate" | "advanced";
+  simulator?: string;
   source_video: string;
   video_title?: string;
   channel?: string;

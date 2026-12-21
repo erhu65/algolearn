@@ -8,5 +8,15 @@
     "tags": ["graph", "shortest-path", "greedy", "priority-queue"],
     "description": "加權圖的最短路徑：初始化、取最小、鬆弛、確定、回溯。51 秒動畫＋互動模擬器＋測驗完整搞懂。",
     "path": "algorithms/dijkstra"
+  },
+  {
+    "id": "bubble-sort",
+    "category": "algorithms",
+    "title": "Bubble Sort",
+    "title_zh": "氣泡排序",
+    "difficulty": "beginner",
+    "tags": ["sorting", "array", "comparison", "swap", "in-place", "stable"],
+    "description": "相鄰比較＋交換，较大元素一轮轮浮到末端。O(n²) 但教学最重要的排序：不变量、稳定性、提前结束优化。",
+    "path": "algorithms/bubble-sort"
   }
 ]

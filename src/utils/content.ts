@@ -19,7 +19,7 @@ export async function loadModule(cat: string, id: string) {
   const base = `./content/courses/${cat}/${id}`;
   const [meta, trace, quiz] = await Promise.all([
     loadJSON<ModuleMeta>(`${base}/metadata.json`),
-    loadJSON<Trace | null>(`${base}/trace.json`).catch(() => null),
+    loadJSON<any>(`${base}/trace.json`).catch(() => null),
     loadJSON<QuizQuestion[] | null>(`${base}/quiz.json`).catch(() => null),
   ]);
   return { base, meta, trace, quiz };

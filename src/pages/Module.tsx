@@ -7,6 +7,7 @@ import { IndexEntry, ModuleMeta, QuizQuestion, Trace } from "../types";
 import MdDoc from "../components/MdDoc";
 import VideoEmbed from "../components/VideoEmbed";
 import DijkstraSim from "../components/DijkstraSim";
+import ArraySim, { BubbleTrace } from "../components/ArraySim";
 import CodeLab from "../components/CodeLab";
 import QuizBlock from "../components/QuizBlock";
 import KnowledgeGraph from "../components/KnowledgeGraph";
@@ -16,7 +17,6 @@ const SEC: { id: string; zh: string }[] = [
   { id: "objectives", zh: "學習目標" },
   { id: "concepts", zh: "觀念講解" },
   { id: "algorithm", zh: "演算法逐步解析" },
-  { id: "animation", zh: "動畫講解" },
   { id: "simulator", zh: "互動模擬器" },
   { id: "lab", zh: "程式 Lab" },
   { id: "complexity", zh: "複雜度分析" },
@@ -162,16 +162,13 @@ export default function Module() {
         <Section sid="algorithm">
           <MdDoc md={mds.algorithm || "*（尚未生成）*"} />
         </Section>
-        <Section sid="animation">
-          {meta.assets.animation ? (
-            <video src={meta.assets.animation} controls className="w-full rounded-lg" />
-          ) : (
-            <p className="text-sm text-slate-500">本課尚無動畫。</p>
-          )}
-        </Section>
         <Section sid="simulator">
           {trace ? (
-            <DijkstraSim trace={trace} />
+            meta.simulator === "bubble" ? (
+              <ArraySim trace={trace as unknown as BubbleTrace} />
+            ) : (
+              <DijkstraSim trace={trace as unknown as Trace} />
+            )
           ) : (
             <p className="text-sm text-slate-500">本課尚無互動模擬器。</p>
           )}
