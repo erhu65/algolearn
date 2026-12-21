@@ -1,17 +1,20 @@
 import { useEffect, useState } from "react";
 import Editor from "@monaco-editor/react";
 
-export default function CodeLab({ base }: { base: string }) {
+export default function CodeLab({ base, py, js }: { base: string; py?: string; js?: string }) {
   const [tab, setTab] = useState<"python" | "js">("python");
   const [code, setCode] = useState("");
   const [out, setOut] = useState("");
   useEffect(() => {
-    const f = tab === "python" ? "dijkstra.py" : "dijkstra.js";
+    const f = tab === "python" ? (py || "dijkstra.py") : (js || "dijkstra.js");
     fetch(`${base}/examples/${f}`)
-      .then((r) => r.text())
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.text();
+      })
       .then(setCode)
       .catch(() => setCode("// 範例載入失敗"));
-  }, [base, tab]);
+  }, [base, tab, py, js]);
 
   const runJS = () => {
     const harness =

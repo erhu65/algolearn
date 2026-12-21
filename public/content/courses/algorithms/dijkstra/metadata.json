@@ -40,7 +40,10 @@
     "notes",
     "further"
   ],
-  "assets": {},
+  "assets": {
+    "example_py": "dijkstra.py",
+    "example_js": "dijkstra.js"
+  },
   "created_at": "2026-12-21",
   "updated_at": "2026-12-21"
 }

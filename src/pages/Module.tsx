@@ -174,7 +174,7 @@ export default function Module() {
           )}
         </Section>
         <Section sid="lab">
-          <CodeLab base={base} />
+          <CodeLab base={base} py={meta.assets.example_py} js={meta.assets.example_js} />
         </Section>
         <Section sid="complexity">
           <MdDoc md={mds.complexity || "*（尚未生成）*"} />
