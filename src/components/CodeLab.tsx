@@ -7,7 +7,7 @@ export default function CodeLab({ base, py, js }: { base: string; py?: string; j
   const [out, setOut] = useState("");
   useEffect(() => {
     const f = tab === "python" ? (py || "dijkstra.py") : (js || "dijkstra.js");
-    fetch(`${base}/examples/${f}`)
+    fetch(`${base}/examples/${f}`, { cache: "no-store" })
       .then((r) => {
         if (!r.ok) throw new Error(String(r.status));
         return r.text();

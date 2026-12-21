@@ -4,7 +4,7 @@ const CACHE: Record<string, unknown> = {};
 
 export async function loadJSON<T>(url: string): Promise<T> {
   if (url in CACHE) return CACHE[url] as T;
-  const r = await fetch(url);
+  const r = await fetch(url, { cache: "no-store" });
   if (!r.ok) throw new Error(`fetch ${url}: ${r.status}`);
   const j = (await r.json()) as T;
   CACHE[url] = j;
@@ -26,7 +26,7 @@ export async function loadModule(cat: string, id: string) {
 }
 
 export function loadMd(base: string, name: string): Promise<string> {
-  return fetch(`${base}/${name}.md`).then((r) => r.text());
+  return fetch(`${base}/${name}.md`, { cache: "no-store" }).then((r) => r.text());
 }
 
 const PKEY = "algolearn-progress";
