@@ -1,0 +1,27 @@
+{
+  "id": "stack",
+  "title": "Stack: LIFO Data Structure",
+  "title_zh": "堆疊 Stack：後進先出的資料結構",
+  "category": "data-structures",
+  "difficulty": "beginner",
+  "source_video": "https://youtu.be/YVN73MA6RY0",
+  "video_title": "Stack 堆疊：後進先出 LIFO｜資料結構教學動畫",
+  "channel": "無聲之響",
+  "tags": ["stack", "lifo", "push", "pop", "peek", "data-structure", "undo"],
+  "prerequisites": ["array-basics"],
+  "simulator": "stack",
+  "learning_objectives": [
+    "説明 Stack 的 LIFO 性質與 push／pop／peek 操作",
+    "能手跑堆疊的連續操作並画出每一步狀態",
+    "理解为什么 push／pop／peek 都是 O(1)",
+    "能识别生活與系統中的 stack 應用（undo、call stack、瀏覽器）",
+    "能用 list／array 實作 stack 並处理 underflow"
+  ],
+  "sections": ["story", "video", "objectives", "intuition", "simulator", "algorithm", "lab", "complexity", "quiz", "summary", "knowledge", "notes", "further"],
+  "assets": {
+    "example_py": "stack.py",
+    "example_js": "stack.js"
+  },
+  "created_at": "2026-12-22",
+  "updated_at": "2026-12-22"
+}

@@ -14,7 +14,7 @@ steps = []
 
 def add(phase, action, action_zh, node, frontier, visited,
         narration, why, result, remember=None, concept=None):
-    steps.append({"id": len(steps), "phase": phase, "action": action,
+    steps.append({"id": len(steps) + 1, "phase": phase, "action": action,
                   "action_zh": action_zh, "narration": narration, "why": why,
                   "result": result, "remember": remember, "concept": concept,
                   "node": node, "frontier": list(frontier),
@@ -85,13 +85,13 @@ trace = {
                     "適合连通分量／拓撲／枚舉所有路徑"]},
     ],
     "predictions": [
-        {"after": 1,
+        {"after": 2,
          "question": "BFS pops A 之後，queue（頭→尾）內容是？",
          "options": ["B、C", "C、B", "A、B、C", "空"],
          "answer": 0,
          "explain": "A 的鄰居依 Adj 順序 B、C 入列；queue 頭→尾＝[B,C]。",
          "misconception": "把 queue 當 stack 用"},
-        {"after": 10,
+        {"after": 11,
          "question": "DFS pops A 之後，stack（底→頂）內容是？",
          "options": ["C、B", "B、C", "A", "B"],
          "answer": 0,

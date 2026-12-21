@@ -142,6 +142,40 @@ def check_dijkstra(tr, errors):
         f"path cost {cost} != dist[goal] {dist[tr['goal']]}")
 
 
+def check_stack(tr, errors):
+    st = []
+    for s in tr["steps"]:
+        a, n = s.get("action"), s.get("node")
+        if a == "init":
+            chk(errors, st == [], f"step {s['id']}: init with non-empty stack")
+        elif a == "push":
+            chk(errors, n is not None, f"step {s['id']}: push without node")
+            st.append(n)
+        elif a == "pop":
+            chk(errors, bool(st) and st[-1] == n,
+                f"step {s['id']}: pop {n} but top is {st[-1] if st else None}")
+            if st:
+                st.pop()
+        elif a == "peek":
+            chk(errors, bool(st), f"step {s['id']}: peek on empty stack")
+        elif a == "underflow":
+            chk(errors, st == [], f"step {s['id']}: underflow with non-empty stack")
+        chk(errors, s.get("frontier") == list(st),
+            f"step {s['id']}: frontier != simulated stack {st}")
+
+
+def check_graph_traversal(tr, errors):
+    node_ids = {n["id"] for n in tr["graph"]["nodes"]}
+    for s in tr["steps"]:
+        vis = s.get("visited") or []
+        chk(errors, set(vis) <= node_ids, f"step {s['id']}: visited outside graph")
+        chk(errors, set(s.get("frontier") or []) <= set(vis),
+            f"step {s['id']}: frontier not subset of visited")
+        if s.get("action") == "done":
+            chk(errors, not (s.get("frontier") or []),
+                f"step {s['id']}: done with non-empty frontier")
+
+
 def main():
     if len(sys.argv) != 2:
         print(__doc__)
@@ -197,6 +231,10 @@ def main():
         check_bubble(tr, errors)
     elif tr.get("kind") == "dijkstra":
         check_dijkstra(tr, errors)
+    elif tr.get("kind") == "stack":
+        check_stack(tr, errors)
+    elif tr.get("kind") == "graph-traversal":
+        check_graph_traversal(tr, errors)
     else:
         errors.append(f"unknown kind {tr.get('kind')}")
 

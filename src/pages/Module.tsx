@@ -9,6 +9,7 @@ import VideoEmbed from "../components/VideoEmbed";
 import DijkstraSim from "../components/DijkstraSim";
 import ArraySim from "../components/ArraySim";
 import GraphTraverseSim from "../components/GraphTraverseSim";
+import StackSim from "../components/StackSim";
 import SynchronizedCode from "../components/SynchronizedCode";
 import QuizBlock from "../components/QuizBlock";
 import KnowledgeGraph from "../components/KnowledgeGraph";
@@ -175,6 +176,7 @@ export default function Module() {
       </Section>
       <Section sid="simulator">
         {trace ? (
+          meta.simulator === "stack" ? <StackSim />
           meta.simulator === "bubble" ? <ArraySim />
             : meta.simulator === "bfsdfs" ? <GraphTraverseSim />
             : <DijkstraSim />

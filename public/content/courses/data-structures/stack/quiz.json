@@ -1,0 +1,61 @@
+[
+  {
+    "id": "q1",
+    "type": "mc",
+    "difficulty": "beginner",
+    "question": "Stack 遵循什么原则？",
+    "options": ["FIFO（先入先出）", "LIFO（後進先出）", "随机存取", "优先级最高先出"],
+    "answer": "B",
+    "explain": "最后放进去的最先拿出来＝LIFO；FIFO 是 queue。"
+  },
+  {
+    "id": "q2",
+    "type": "mc",
+    "difficulty": "beginner",
+    "question": "push、pop 后，堆叠为 [A, B, C]（C 在顶）。接着 pop 一次，top 变成？",
+    "options": ["C", "B", "A", "空"],
+    "answer": "B",
+    "explain": "pop 拿走顶端的 C，新的顶端是 B。"
+  },
+  {
+    "id": "q3",
+    "type": "tf",
+    "difficulty": "beginner",
+    "question": "peek 会把顶端的元素移除。",
+    "options": [],
+    "answer": false,
+    "explain": "peek 只看不拿；移除是 pop 的工作。"
+  },
+  {
+    "id": "q4",
+    "type": "trace",
+    "difficulty": "intermediate",
+    "question": "空堆叠依序 push A、push B、push C、pop、peek，此时 top 是？（填字母）",
+    "options": [],
+    "answer": "B",
+    "explain": "push 后 [A,B,C]；pop 拿走 C → [A,B]；peek 看到 B。"
+  },
+  {
+    "id": "q5",
+    "type": "mc",
+    "difficulty": "intermediate",
+    "question": "为什么 stack 的 push／pop 是 O(1)？",
+    "options": [
+      "因为元素很少",
+      "因为只操作顶端、不搬动其他元素",
+      "因为用 linked list 实作",
+      "因为排序过"
+    ],
+    "answer": "B",
+    "explain": "只碰 top → 不需要移动其他元素；这是自我限制换来的效率。"
+  },
+  {
+    "id": "q6",
+    "type": "mc",
+    "difficulty": "advanced",
+    "question": "对空堆叠执行 pop 会发生什么？",
+    "options": ["回传 null", "回传 0", "underflow（错误或例外）", "自动扩容"],
+    "answer": "C",
+    "explain": "空堆叠没有 top 可拿 → underflow；実作要 raise／throw（本课範例用 IndexError／Error）。"
+  }
+]
