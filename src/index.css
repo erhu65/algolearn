@@ -48,3 +48,16 @@ html.dark .prose-md blockquote { color: #94a3b8; }
 html.dark .prose-md th, html.dark .prose-md td { border-color: #334155; }
 .prose-md a { color: #4f46e5; text-decoration: underline; }
 html.dark .prose-md a { color: #818cf8; }
+
+/* Synchronized code highlight — the trace-driven current execution line */
+.algolearn-sync-line {
+  background: rgba(99, 102, 241, 0.20);
+}
+html.dark .algolearn-sync-line {
+  background: rgba(129, 140, 248, 0.22);
+}
+.algolearn-sync-glyph {
+  background: #6366f1;
+  margin-left: 4px;
+  width: 3px !important;
+}

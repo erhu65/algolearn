@@ -1,4 +1,4 @@
-import { IndexEntry, ModuleMeta, QuizQuestion, Trace } from "../types";
+import { AlgoTrace, IndexEntry, ModuleMeta, QuizQuestion } from "../types";
 
 const CACHE: Record<string, unknown> = {};
 

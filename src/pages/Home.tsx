@@ -74,9 +74,10 @@ export default function Home({ listOnly = false }: { listOnly?: boolean }) {
             把任何一支演算法影片，變成<span className="text-indigo-500">互動式數位課本</span>
           </h1>
           <p className="mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-400">
-            每支教材含：原始影片、學習目標、觀念講解、Manim 動畫、D3 互動視覺化、
-            演算法模擬器、程式Lab、複雜度分析、知識圖譜、測驗與學習單。
-            內容由 AI 內容工廠從 YouTube 影片自動生成並經獨立品質审查。
+            每支教材都沿著「問題 → 直覺 → 視覺化 → 互動探索 → 預測 → 演算法 → 程式碼 → 獨立解題」的動線設計：
+            先用生活故事建立問題意識，再用可播放、可單步、可調速的互動模擬器觀察演算法行為，
+            搭配逐步講解（正在發生／為什麼／接著會／要記住）、預測挑戰與輪次總結，
+            最後連到與執行同步 highlight 的程式碼、複雜度視覺化、練習與學習總結。
           </p>
           <input
             value={q}

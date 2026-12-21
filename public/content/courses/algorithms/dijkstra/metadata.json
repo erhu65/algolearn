@@ -28,15 +28,17 @@
     "辨識常見錯誤：貪心陷阱、負權邊、未檢查已確定節點"
   ],
   "sections": [
+    "story",
     "video",
     "objectives",
-    "concepts",
-    "algorithm",
+    "intuition",
     "simulator",
+    "algorithm",
     "lab",
     "complexity",
-    "knowledge",
     "quiz",
+    "summary",
+    "knowledge",
     "notes",
     "further"
   ],

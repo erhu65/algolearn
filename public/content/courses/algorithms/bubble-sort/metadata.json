@@ -27,15 +27,17 @@
     "用 Python 與 JavaScript 實作氣泡排序（含提前結束優化）"
   ],
   "sections": [
+    "story",
     "video",
     "objectives",
-    "concepts",
-    "algorithm",
+    "intuition",
     "simulator",
+    "algorithm",
     "lab",
     "complexity",
-    "knowledge",
     "quiz",
+    "summary",
+    "knowledge",
     "notes",
     "further"
   ],
