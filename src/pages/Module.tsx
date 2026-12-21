@@ -127,6 +127,9 @@ export default function Module() {
   const doneCount = SEC.filter((s) => sectionDone(cat, id, s.id)).length;
   const pct = Math.round((doneCount / SEC.length) * 100);
 
+  const go = (sid: string) => () =>
+    document.getElementById(sid)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
   const downloadNotes = () => {
     const parts = [
       `# ${meta.title_zh}（${meta.title}）學習單`,
@@ -238,10 +241,10 @@ export default function Module() {
           </div>
           <nav className="space-y-1">
             {SEC.map((s) => (
-              <a key={s.id} href={`#${s.id}`}
-                 className="block text-slate-600 hover:text-indigo-500 dark:text-slate-400">
+              <button key={s.id} onClick={go(s.id)}
+                 className="block w-full text-left text-slate-600 hover:text-indigo-500 dark:text-slate-400">
                 {sectionDone(cat, id, s.id) ? "✓ " : ""}{s.zh}
-              </a>
+              </button>
             ))}
           </nav>
         </div>
@@ -259,9 +262,9 @@ export default function Module() {
         <div className="card sticky top-20 p-4 text-xs">
           <div className="mb-2 font-semibold">本頁目錄</div>
           {SEC.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="block py-0.5 text-slate-500 hover:text-indigo-500">
+            <button key={s.id} onClick={go(s.id)} className="block w-full py-0.5 text-left text-slate-500 hover:text-indigo-500">
               {s.zh}
-            </a>
+            </button>
           ))}
           <div className="mt-3 mb-1 font-semibold">相關概念</div>
           {meta.tags.map((t) => (
