@@ -1,0 +1,56 @@
+[
+  {
+    "id": "q1",
+    "type": "mc",
+    "difficulty": "beginner",
+    "question": "Dijkstra 演算法「不適用」於哪一類圖？",
+    "options": ["邊權全為正整數的圖", "邊權含負數的圖", "稀疏圖", "有向圖"],
+    "answer": "B",
+    "explain": "Dijkstra 的正確性依賴「已確定節點不會再被更新」，負權邊可能讓已確定節點后来被更短路徑追上，故不適用（應改用 Bellman–Ford）。"
+  },
+  {
+    "id": "q2",
+    "type": "mc",
+    "difficulty": "beginner",
+    "question": "標準 Dijkstra 實作中，frontier 用什麼資料結構維護？",
+    "options": ["Stack", "一般佇列 Queue", "Min-heap（優先佇列）", "Hash table"],
+    "answer": "C",
+    "explain": "每輪要取 frontier 中 d 最小的節點，min-heap 的 extract-min 為 O(log V)，是複雜度的來源。"
+  },
+  {
+    "id": "q3",
+    "type": "tf",
+    "difficulty": "intermediate",
+    "question": "節點被「確定（visited）」之後，它的 dist 值仍可能被後續鬆弛更新。",
+    "options": [],
+    "answer": false,
+    "explain": "權重非負時，確定後的 d 已是最終值；再更新代表圖有負權或實作錯誤。"
+  },
+  {
+    "id": "q4",
+    "type": "trace",
+    "difficulty": "intermediate",
+    "question": "本課圖中，確定 A 與 C 之後（第三輪开始前），d(B) 是多少？",
+    "options": [],
+    "answer": "3",
+    "explain": "C 確定時鬆弛 B：min(4, d(C)+w(C,B)=2+1)=3，且 prev(B) 改為 C。"
+  },
+  {
+    "id": "q5",
+    "type": "mc",
+    "difficulty": "advanced",
+    "question": "二元 heap 實作的 Dijkstra 時間複雜度為何？",
+    "options": ["O(V+E)", "O(V·E)", "O((V+E) log V)", "O(V³)"],
+    "answer": "C",
+    "explain": "V 次 extract-min ＋ 至多 E 次 decrease-key，各 O(log V)。"
+  },
+  {
+    "id": "q6",
+    "type": "trace",
+    "difficulty": "advanced",
+    "question": "本課例子的最短路徑節點序列（逗號分隔）？",
+    "options": [],
+    "answer": "A,C,B,E,D,G",
+    "explain": "成本 15：A→C(2)→B(1)→E(3)→D(4)→G(5)。直覺路徑 A→B→D→G 成本 17 是貪心陷阱。"
+  }
+]

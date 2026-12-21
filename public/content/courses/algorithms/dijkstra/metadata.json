@@ -1,0 +1,26 @@
+{
+  "id": "dijkstra",
+  "title": "Dijkstra's Shortest Path Algorithm",
+  "title_zh": "Dijkstra 最短路徑演算法",
+  "category": "algorithms",
+  "difficulty": "intermediate",
+  "source_video": "https://youtu.be/Tg8wCIoVOLo",
+  "video_title": "Dijkstra 最短路徑演算法 51 秒搞懂｜圖論最短路徑入門（Manim 2D 動畫）",
+  "channel": "無聲之響",
+  "tags": ["graph", "shortest-path", "greedy", "priority-queue", "min-heap", "relaxation"],
+  "prerequisites": ["graph-basics", "priority-queue"],
+  "learning_objectives": [
+    "說明 Dijkstra 演算法的核心思想與適用條件（邊權非負）",
+    "手跑初始化、取最小、鬆弛鄰居、確定底定、回溯前驅的完整流程",
+    "理解鬆弛公式 $d(v)=\\min(d(v),\\,d(u)+w(u,v))$ 的數學原理",
+    "理解優先佇列（min-heap）在演算法中的角色與複雜度貢獻",
+    "用 Python 與 JavaScript 實作 Dijkstra 並分析時間／空間複雜度",
+    "辨識常見錯誤：貪心陷阱、負權邊、未檢查已確定節點"
+  ],
+  "sections": ["video", "objectives", "concepts", "algorithm", "animation", "simulator", "lab", "complexity", "knowledge", "quiz", "notes", "further"],
+  "assets": {
+    "animation": "./animations/dijkstra.mp4"
+  },
+  "created_at": "2026-12-21",
+  "updated_at": "2026-12-21"
+}

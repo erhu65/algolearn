@@ -1,0 +1,980 @@
+{
+ "graph": {
+  "nodes": [
+   {
+    "id": "A",
+    "x": 38,
+    "y": 241
+   },
+   {
+    "id": "C",
+    "x": 153,
+    "y": 353
+   },
+   {
+    "id": "B",
+    "x": 224,
+    "y": 205
+   },
+   {
+    "id": "E",
+    "x": 358,
+    "y": 146
+   },
+   {
+    "id": "D",
+    "x": 467,
+    "y": 288
+   },
+   {
+    "id": "F",
+    "x": 403,
+    "y": 39
+   },
+   {
+    "id": "G",
+    "x": 614,
+    "y": 230
+   }
+  ],
+  "edges": [
+   {
+    "u": "A",
+    "v": "B",
+    "w": 4
+   },
+   {
+    "u": "A",
+    "v": "C",
+    "w": 2
+   },
+   {
+    "u": "C",
+    "v": "B",
+    "w": 1
+   },
+   {
+    "u": "B",
+    "v": "E",
+    "w": 3
+   },
+   {
+    "u": "C",
+    "v": "E",
+    "w": 5
+   },
+   {
+    "u": "E",
+    "v": "D",
+    "w": 4
+   },
+   {
+    "u": "B",
+    "v": "D",
+    "w": 8
+   },
+   {
+    "u": "D",
+    "v": "G",
+    "w": 5
+   },
+   {
+    "u": "E",
+    "v": "G",
+    "w": 10
+   },
+   {
+    "u": "E",
+    "v": "F",
+    "w": 12
+   },
+   {
+    "u": "F",
+    "v": "D",
+    "w": 11
+   }
+  ]
+ },
+ "start": "A",
+ "goal": "G",
+ "path": [
+  "A",
+  "C",
+  "B",
+  "E",
+  "D",
+  "G"
+ ],
+ "steps": [
+  {
+   "op": "init",
+   "desc": "初始化：d(A)=0，其餘 ∞；frontier={A}",
+   "relax": null,
+   "dist": {
+    "A": 0,
+    "C": null,
+    "B": null,
+    "E": null,
+    "D": null,
+    "F": null,
+    "G": null
+   },
+   "visited": [],
+   "frontier": [
+    "A"
+   ],
+   "prev": {
+    "A": null,
+    "C": null,
+    "B": null,
+    "E": null,
+    "D": null,
+    "F": null,
+    "G": null
+   }
+  },
+  {
+   "op": "select",
+   "desc": "選取 frontier 最小者 A（d=0）",
+   "relax": null,
+   "dist": {
+    "A": 0,
+    "C": null,
+    "B": null,
+    "E": null,
+    "D": null,
+    "F": null,
+    "G": null
+   },
+   "visited": [],
+   "frontier": [
+    "A"
+   ],
+   "prev": {
+    "A": null,
+    "C": null,
+    "B": null,
+    "E": null,
+    "D": null,
+    "F": null,
+    "G": null
+   }
+  },
+  {
+   "op": "relax",
+   "desc": "鬆弛 A→B：d(B) ∞ ⇒ 4",
+   "relax": {
+    "from": "A",
+    "to": "B",
+    "old": -1,
+    "fresh": 4
+   },
+   "dist": {
+    "A": 0,
+    "C": null,
+    "B": 4,
+    "E": null,
+    "D": null,
+    "F": null,
+    "G": null
+   },
+   "visited": [],
+   "frontier": [
+    "A"
+   ],
+   "prev": {
+    "A": null,
+    "C": null,
+    "B": "A",
+    "E": null,
+    "D": null,
+    "F": null,
+    "G": null
+   }
+  },
+  {
+   "op": "relax",
+   "desc": "鬆弛 A→C：d(C) ∞ ⇒ 2",
+   "relax": {
+    "from": "A",
+    "to": "C",
+    "old": -1,
+    "fresh": 2
+   },
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 4,
+    "E": null,
+    "D": null,
+    "F": null,
+    "G": null
+   },
+   "visited": [],
+   "frontier": [
+    "A"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "A",
+    "E": null,
+    "D": null,
+    "F": null,
+    "G": null
+   }
+  },
+  {
+   "op": "confirm",
+   "desc": "A 確定（d=0），不再更新",
+   "relax": null,
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 4,
+    "E": null,
+    "D": null,
+    "F": null,
+    "G": null
+   },
+   "visited": [
+    "A"
+   ],
+   "frontier": [
+    "A"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "A",
+    "E": null,
+    "D": null,
+    "F": null,
+    "G": null
+   }
+  },
+  {
+   "op": "select",
+   "desc": "選取 frontier 最小者 C（d=2）",
+   "relax": null,
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 4,
+    "E": null,
+    "D": null,
+    "F": null,
+    "G": null
+   },
+   "visited": [
+    "A"
+   ],
+   "frontier": [
+    "C",
+    "B"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "A",
+    "E": null,
+    "D": null,
+    "F": null,
+    "G": null
+   }
+  },
+  {
+   "op": "relax",
+   "desc": "鬆弛 C→B：d(B) 4 ⇒ 3",
+   "relax": {
+    "from": "C",
+    "to": "B",
+    "old": 4,
+    "fresh": 3
+   },
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": null,
+    "D": null,
+    "F": null,
+    "G": null
+   },
+   "visited": [
+    "A"
+   ],
+   "frontier": [
+    "C",
+    "B"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": null,
+    "D": null,
+    "F": null,
+    "G": null
+   }
+  },
+  {
+   "op": "relax",
+   "desc": "鬆弛 C→E：d(E) ∞ ⇒ 7",
+   "relax": {
+    "from": "C",
+    "to": "E",
+    "old": -1,
+    "fresh": 7
+   },
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 7,
+    "D": null,
+    "F": null,
+    "G": null
+   },
+   "visited": [
+    "A"
+   ],
+   "frontier": [
+    "C",
+    "B"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "C",
+    "D": null,
+    "F": null,
+    "G": null
+   }
+  },
+  {
+   "op": "confirm",
+   "desc": "C 確定（d=2），不再更新",
+   "relax": null,
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 7,
+    "D": null,
+    "F": null,
+    "G": null
+   },
+   "visited": [
+    "A",
+    "C"
+   ],
+   "frontier": [
+    "C",
+    "B"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "C",
+    "D": null,
+    "F": null,
+    "G": null
+   }
+  },
+  {
+   "op": "select",
+   "desc": "選取 frontier 最小者 B（d=3）",
+   "relax": null,
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 7,
+    "D": null,
+    "F": null,
+    "G": null
+   },
+   "visited": [
+    "A",
+    "C"
+   ],
+   "frontier": [
+    "B",
+    "E"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "C",
+    "D": null,
+    "F": null,
+    "G": null
+   }
+  },
+  {
+   "op": "relax",
+   "desc": "鬆弛 B→D：d(D) ∞ ⇒ 11",
+   "relax": {
+    "from": "B",
+    "to": "D",
+    "old": -1,
+    "fresh": 11
+   },
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 7,
+    "D": 11,
+    "F": null,
+    "G": null
+   },
+   "visited": [
+    "A",
+    "C"
+   ],
+   "frontier": [
+    "B",
+    "E"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "C",
+    "D": "B",
+    "F": null,
+    "G": null
+   }
+  },
+  {
+   "op": "relax",
+   "desc": "鬆弛 B→E：d(E) 7 ⇒ 6",
+   "relax": {
+    "from": "B",
+    "to": "E",
+    "old": 7,
+    "fresh": 6
+   },
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 6,
+    "D": 11,
+    "F": null,
+    "G": null
+   },
+   "visited": [
+    "A",
+    "C"
+   ],
+   "frontier": [
+    "B",
+    "E"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "B",
+    "D": "B",
+    "F": null,
+    "G": null
+   }
+  },
+  {
+   "op": "confirm",
+   "desc": "B 確定（d=3），不再更新",
+   "relax": null,
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 6,
+    "D": 11,
+    "F": null,
+    "G": null
+   },
+   "visited": [
+    "A",
+    "C",
+    "B"
+   ],
+   "frontier": [
+    "B",
+    "E"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "B",
+    "D": "B",
+    "F": null,
+    "G": null
+   }
+  },
+  {
+   "op": "select",
+   "desc": "選取 frontier 最小者 E（d=6）",
+   "relax": null,
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 6,
+    "D": 11,
+    "F": null,
+    "G": null
+   },
+   "visited": [
+    "A",
+    "C",
+    "B"
+   ],
+   "frontier": [
+    "E",
+    "D"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "B",
+    "D": "B",
+    "F": null,
+    "G": null
+   }
+  },
+  {
+   "op": "relax",
+   "desc": "鬆弛 E→D：d(D) 11 ⇒ 10",
+   "relax": {
+    "from": "E",
+    "to": "D",
+    "old": 11,
+    "fresh": 10
+   },
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 6,
+    "D": 10,
+    "F": null,
+    "G": null
+   },
+   "visited": [
+    "A",
+    "C",
+    "B"
+   ],
+   "frontier": [
+    "E",
+    "D"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "B",
+    "D": "E",
+    "F": null,
+    "G": null
+   }
+  },
+  {
+   "op": "relax",
+   "desc": "鬆弛 E→F：d(F) ∞ ⇒ 18",
+   "relax": {
+    "from": "E",
+    "to": "F",
+    "old": -1,
+    "fresh": 18
+   },
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 6,
+    "D": 10,
+    "F": 18,
+    "G": null
+   },
+   "visited": [
+    "A",
+    "C",
+    "B"
+   ],
+   "frontier": [
+    "E",
+    "D"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "B",
+    "D": "E",
+    "F": "E",
+    "G": null
+   }
+  },
+  {
+   "op": "relax",
+   "desc": "鬆弛 E→G：d(G) ∞ ⇒ 16",
+   "relax": {
+    "from": "E",
+    "to": "G",
+    "old": -1,
+    "fresh": 16
+   },
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 6,
+    "D": 10,
+    "F": 18,
+    "G": 16
+   },
+   "visited": [
+    "A",
+    "C",
+    "B"
+   ],
+   "frontier": [
+    "E",
+    "D"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "B",
+    "D": "E",
+    "F": "E",
+    "G": "E"
+   }
+  },
+  {
+   "op": "confirm",
+   "desc": "E 確定（d=6），不再更新",
+   "relax": null,
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 6,
+    "D": 10,
+    "F": 18,
+    "G": 16
+   },
+   "visited": [
+    "A",
+    "C",
+    "B",
+    "E"
+   ],
+   "frontier": [
+    "E",
+    "D"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "B",
+    "D": "E",
+    "F": "E",
+    "G": "E"
+   }
+  },
+  {
+   "op": "select",
+   "desc": "選取 frontier 最小者 D（d=10）",
+   "relax": null,
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 6,
+    "D": 10,
+    "F": 18,
+    "G": 16
+   },
+   "visited": [
+    "A",
+    "C",
+    "B",
+    "E"
+   ],
+   "frontier": [
+    "D",
+    "F",
+    "G"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "B",
+    "D": "E",
+    "F": "E",
+    "G": "E"
+   }
+  },
+  {
+   "op": "relax",
+   "desc": "鬆弛 D→G：d(G) 16 ⇒ 15",
+   "relax": {
+    "from": "D",
+    "to": "G",
+    "old": 16,
+    "fresh": 15
+   },
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 6,
+    "D": 10,
+    "F": 18,
+    "G": 15
+   },
+   "visited": [
+    "A",
+    "C",
+    "B",
+    "E"
+   ],
+   "frontier": [
+    "D",
+    "F",
+    "G"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "B",
+    "D": "E",
+    "F": "E",
+    "G": "D"
+   }
+  },
+  {
+   "op": "confirm",
+   "desc": "D 確定（d=10），不再更新",
+   "relax": null,
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 6,
+    "D": 10,
+    "F": 18,
+    "G": 15
+   },
+   "visited": [
+    "A",
+    "C",
+    "B",
+    "E",
+    "D"
+   ],
+   "frontier": [
+    "D",
+    "F",
+    "G"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "B",
+    "D": "E",
+    "F": "E",
+    "G": "D"
+   }
+  },
+  {
+   "op": "select",
+   "desc": "選取 frontier 最小者 G（d=15）",
+   "relax": null,
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 6,
+    "D": 10,
+    "F": 18,
+    "G": 15
+   },
+   "visited": [
+    "A",
+    "C",
+    "B",
+    "E",
+    "D"
+   ],
+   "frontier": [
+    "F",
+    "G"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "B",
+    "D": "E",
+    "F": "E",
+    "G": "D"
+   }
+  },
+  {
+   "op": "confirm",
+   "desc": "G 確定（d=15），不再更新",
+   "relax": null,
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 6,
+    "D": 10,
+    "F": 18,
+    "G": 15
+   },
+   "visited": [
+    "A",
+    "C",
+    "B",
+    "E",
+    "D",
+    "G"
+   ],
+   "frontier": [
+    "F",
+    "G"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "B",
+    "D": "E",
+    "F": "E",
+    "G": "D"
+   }
+  },
+  {
+   "op": "select",
+   "desc": "選取 frontier 最小者 F（d=18）",
+   "relax": null,
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 6,
+    "D": 10,
+    "F": 18,
+    "G": 15
+   },
+   "visited": [
+    "A",
+    "C",
+    "B",
+    "E",
+    "D",
+    "G"
+   ],
+   "frontier": [
+    "F"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "B",
+    "D": "E",
+    "F": "E",
+    "G": "D"
+   }
+  },
+  {
+   "op": "confirm",
+   "desc": "F 確定（d=18），不再更新",
+   "relax": null,
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 6,
+    "D": 10,
+    "F": 18,
+    "G": 15
+   },
+   "visited": [
+    "A",
+    "C",
+    "B",
+    "E",
+    "D",
+    "G",
+    "F"
+   ],
+   "frontier": [
+    "F"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "B",
+    "D": "E",
+    "F": "E",
+    "G": "D"
+   }
+  },
+  {
+   "op": "path",
+   "desc": "回溯前驅還原最短路徑：A→C→B→E→D→G",
+   "relax": null,
+   "dist": {
+    "A": 0,
+    "C": 2,
+    "B": 3,
+    "E": 6,
+    "D": 10,
+    "F": 18,
+    "G": 15
+   },
+   "visited": [
+    "A",
+    "C",
+    "B",
+    "E",
+    "D",
+    "G",
+    "F"
+   ],
+   "frontier": [
+    "F"
+   ],
+   "prev": {
+    "A": null,
+    "C": "A",
+    "B": "C",
+    "E": "B",
+    "D": "E",
+    "F": "E",
+    "G": "D"
+   }
+  }
+ ]
+}

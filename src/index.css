@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+
+body {
+  margin: 0;
+  font-family: "Inter", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+}
+html.dark body { background: #0b0e14; color: #e2e8f0; }
+
+.card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+html.dark .card { border-color: #1e293b; background: #111722; }
+
+.prose-md { line-height: 1.85; }
+.prose-md h1 { font-size: 1.7rem; font-weight: 700; margin: 1.2rem 0 0.6rem; }
+.prose-md h2 { font-size: 1.35rem; font-weight: 700; margin: 1.1rem 0 0.5rem; }
+.prose-md h3 { font-size: 1.1rem; font-weight: 600; margin: 0.9rem 0 0.4rem; }
+.prose-md p { margin: 0.55rem 0; }
+.prose-md ul, .prose-md ol { margin: 0.55rem 0; padding-left: 1.4rem; }
+.prose-md li { margin: 0.25rem 0; }
+.prose-md code {
+  background: #eef2f7; border-radius: 4px; padding: 0.1rem 0.35rem;
+  font-size: 0.9em; font-family: "DejaVu Sans Mono", monospace;
+}
+html.dark .prose-md code { background: #1e293b; }
+.prose-md pre {
+  background: #0f172a; color: #e2e8f0; border-radius: 10px;
+  padding: 0.9rem; overflow-x: auto; margin: 0.7rem 0;
+}
+.prose-md pre code { background: transparent; padding: 0; }
+.prose-md blockquote {
+  border-left: 3px solid #6366f1; margin: 0.7rem 0; padding: 0.2rem 0.9rem;
+  color: #475569;
+}
+html.dark .prose-md blockquote { color: #94a3b8; }
+.prose-md table { border-collapse: collapse; margin: 0.7rem 0; width: 100%; }
+.prose-md th, .prose-md td {
+  border: 1px solid #cbd5e1; padding: 0.4rem 0.7rem; text-align: left;
+}
+html.dark .prose-md th, html.dark .prose-md td { border-color: #334155; }
+.prose-md a { color: #4f46e5; text-decoration: underline; }
+html.dark .prose-md a { color: #818cf8; }

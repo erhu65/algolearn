@@ -1,0 +1,12 @@
+[
+  {
+    "id": "dijkstra",
+    "category": "algorithms",
+    "title": "Dijkstra's Shortest Path Algorithm",
+    "title_zh": "Dijkstra 最短路徑演算法",
+    "difficulty": "intermediate",
+    "tags": ["graph", "shortest-path", "greedy", "priority-queue"],
+    "description": "加權圖的最短路徑：初始化、取最小、鬆弛、確定、回溯。51 秒動畫＋互動模擬器＋測驗完整搞懂。",
+    "path": "algorithms/dijkstra"
+  }
+]

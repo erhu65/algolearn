@@ -1,0 +1,3 @@
+{
+  "mermaid": "graph TD\n  dij[\"Dijkstra 最短路徑\"] --> graph[\"圖論\"]\n  dij --> greedy[\"貪心演算法\"]\n  dij --> pq[\"優先佇列 / Min-heap\"]\n  dij --> relax[\"鬆弛 relaxation\"]\n  dij --> sp[\"最短路徑問題\"]\n  pq --> heap[\"二元二叉堆積\"]\n  relax --> proof[\"不等式與歸納證明\"]\n  sp --> bfs[\"BFS（無權對照）\"]\n  sp --> bellman[\"Bellman–Ford（負權對照）\"]\n  sp --> astar[\"A*（幾何 heuristic）\"]\n  click dij \"原始影片\" href \"https://youtu.be/Tg8wCIoVOLo\"\n  click sp \"Wikipedia: Dijkstra's algorithm\" href \"https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm\"\n"
+}
