@@ -1,6 +1,6 @@
-# AlgoLearn 演算法學習平台
+# AlgoLearn 資料結構與演算法學習平台
 
-AI 驅動的互動式演算法教材平台：一支 YouTube 影片 → 一份「10 階段學習體驗」的互動式數位課本
+AI 驅動的互動式教材平台：一支 YouTube 影片（或點名一個資料結構）→ 一份「10 階段學習體驗」的互動式數位課本
 （故事開場＋核心直覺＋互動模擬器＋逐步講解＋預測挑戰＋同步 highlight 程式碼＋複雜度視覺化＋測驗＋知識圖譜＋學習單）。
 純靜態前端（React＋Vite＋Tailwind＋GitHub Pages、HashRouter），無後端；學習進度存 LocalStorage。
 

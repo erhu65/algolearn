@@ -71,7 +71,7 @@ export default function Home({ listOnly = false }: { listOnly?: boolean }) {
       {!listOnly && (
         <section className="card mb-6 p-6">
           <h1 className="text-2xl font-bold">
-            把任何一支演算法影片，變成<span className="text-indigo-500">互動式數位課本</span>
+            把任何一支資料結構或演算法影片，變成<span className="text-indigo-500">互動式數位課本</span>
           </h1>
           <p className="mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-400">
             每支教材都沿著「問題 → 直覺 → 視覺化 → 互動探索 → 預測 → 演算法 → 程式碼 → 獨立解題」的動線設計：

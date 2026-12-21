@@ -29,7 +29,7 @@ export default function App() {
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-[#0b0e14]/85">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
           <Link to="/" className="text-lg font-bold tracking-tight">
-            演算法學習平台{" "}
+            資料結構與演算法學習平台{" "}
             <span className="font-semibold text-indigo-500">AlgoLearn</span>
           </Link>
           <nav className="flex items-center gap-4 text-sm">
@@ -51,7 +51,7 @@ export default function App() {
         </Routes>
       </main>
       <footer className="border-t border-slate-200 py-4 text-center text-xs text-slate-500 dark:border-slate-800">
-        AlgoLearn — AI 驅動的互動式演算法教材 · 內容以 CC 授權分享 · 影片為外部參考
+        AlgoLearn — AI 驅動的互動式資料結構與演算法教材 · 內容以 CC 授權分享 · 影片為外部參考
       </footer>
     </div>
   );
