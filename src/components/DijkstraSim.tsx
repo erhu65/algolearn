@@ -5,6 +5,9 @@ import { Trace } from "../types";
 const W = 640;
 const H = 380;
 
+const fmt = (d?: number | null) =>
+  d == null || d === Infinity ? "∞" : String(d);
+
 export default function DijkstraSim({ trace }: { trace: Trace }) {
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -64,9 +67,9 @@ export default function DijkstraSim({ trace }: { trace: Trace }) {
       const d = cur.dist[n.id];
       svg.append("text")
         .attr("x", n.x).attr("y", n.y + 32)
-        .attr("fill", d === Infinity ? "#94a3b8" : "#fbbf24")
+        .attr("fill", d == null || d === Infinity ? "#94a3b8" : "#fbbf24")
         .attr("font-size", 12).attr("text-anchor", "middle")
-        .text(d === Infinity ? "∞" : String(d));
+        .text(fmt(d));
     }
   }, [step, trace, cur, pathEdges]);
 
@@ -108,7 +111,7 @@ export default function DijkstraSim({ trace }: { trace: Trace }) {
             {trace.graph.nodes.map((n) => (
               <tr key={n.id} className="border-t border-slate-200 dark:border-slate-700">
                 <td>{n.id}{cur.visited.includes(n.id) ? " ✓" : ""}</td>
-                <td>{cur.dist[n.id] === Infinity ? "∞" : cur.dist[n.id]}</td>
+                <td>{fmt(cur.dist[n.id])}</td>
                 <td>{cur.prev[n.id] ?? "—"}</td>
               </tr>
             ))}
