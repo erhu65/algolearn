@@ -27,7 +27,7 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-[#0b0e14]/85">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
+        <div className="mx-auto flex max-w-[1600px] items-center justify-between px-4 py-3">
           <Link to="/" className="text-lg font-bold tracking-tight">
             資料結構與演算法學習平台{" "}
             <span className="font-semibold text-indigo-500">AlgoLearn</span>
@@ -43,7 +43,7 @@ export default function App() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
+      <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-6">
         <Routes key={loc.pathname}>
           <Route path="/" element={<Home />} />
           <Route path="/modules" element={<Home listOnly />} />

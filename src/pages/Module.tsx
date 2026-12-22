@@ -49,9 +49,10 @@ const sanitize = (raw: unknown): string[] => {
   return [...arr, ...ids.filter((i) => !arr.includes(i))];
 };
 
-function Section({ sid, children, dragging, onDragStartCard, onDragEndCard, onDropCard }: {
-  sid: string; children: ReactNode; dragging?: boolean;
+function Section({ sid, children, dragging, dragOver, onDragStartCard, onDragEndCard, onDropCard, onEnterCard, onLeaveCard }: {
+  sid: string; children: ReactNode; dragging?: boolean; dragOver?: boolean;
   onDragStartCard?: () => void; onDragEndCard?: () => void; onDropCard?: () => void;
+  onEnterCard?: () => void; onLeaveCard?: () => void;
 }) {
   const meta = SEC.find((s) => s.id === sid)!;
   const { cat = "", id = "" } = useParams();
@@ -65,8 +66,15 @@ function Section({ sid, children, dragging, onDragStartCard, onDragEndCard, onDr
   return (
     <section id={sid}
       onDragOver={(e) => { if (onDropCard) e.preventDefault(); }}
+      onDragEnter={(e) => { if (onEnterCard) { e.preventDefault(); onEnterCard(); } }}
+      onDragLeave={(e) => {
+        if (onLeaveCard && !(e.currentTarget.contains(e.relatedTarget as Node))) onLeaveCard();
+      }}
       onDrop={(e) => { if (onDropCard) { e.preventDefault(); onDropCard(); } }}
-      className={`card scroll-mt-20 p-4 ${dragging ? "opacity-50 ring-2 ring-indigo-400" : ""}`}>
+      className={`card scroll-mt-20 p-4 ${
+        dragging ? "opacity-60 ring-2 ring-indigo-500"
+          : dragOver ? "ring-2 ring-amber-400" : ""
+      }`}>
       <div className="mb-3 flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">
           <button draggable
@@ -109,6 +117,7 @@ export default function Module() {
   const [err, setErr] = useState("");
   const [order, setOrder] = useState<string[] | null>(null);
   const [dragging, setDragging] = useState<string | null>(null);
+  const [overSid, setOverSid] = useState<string | null>(null);
   const dragRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -193,10 +202,12 @@ export default function Module() {
   };
 
   const S = (sid: string, children: ReactNode) => (
-    <Section sid={sid} dragging={dragging === sid}
+    <Section sid={sid} dragging={dragging === sid} dragOver={overSid === sid}
       onDragStartCard={() => { dragRef.current = sid; setDragging(sid); }}
-      onDragEndCard={() => setDragging(null)}
-      onDropCard={() => swap(sid)}>
+      onDragEndCard={() => { setDragging(null); setOverSid(null); }}
+      onDropCard={() => { setOverSid(null); swap(sid); }}
+      onEnterCard={() => setOverSid(sid)}
+      onLeaveCard={() => setOverSid((c) => (c === sid ? null : c))}>
       {children}
     </Section>
   );
@@ -261,7 +272,7 @@ export default function Module() {
   };
 
   const grid = (
-    <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2 xl:grid-cols-3">
+    <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
       {(order || SEC.map((s) => s.id)).map((sid) => blocks[sid]).filter(Boolean)}
     </div>
   );
