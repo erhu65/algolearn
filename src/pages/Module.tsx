@@ -41,6 +41,8 @@ const COMPLEXITY_CURVE: Record<string, CurveId> = {
 };
 
 const layoutKey = (cat: string, id: string) => `algolearn-layout-${cat}-${id}`;
+const heightsKey = (cat: string, id: string) => `algolearn-heights-${cat}-${id}`;
+const DEFAULT_H = 480;
 const sanitize = (raw: unknown): string[] => {
   const ids = SEC.map((s) => s.id);
   const arr = Array.isArray(raw)
@@ -49,11 +51,28 @@ const sanitize = (raw: unknown): string[] => {
   return [...arr, ...ids.filter((i) => !arr.includes(i))];
 };
 
-function Section({ sid, children, dragging, dragOver, onDragStartCard, onDragEndCard, onDropCard, onEnterCard, onLeaveCard }: {
-  sid: string; children: ReactNode; dragging?: boolean; dragOver?: boolean;
+function Section({ sid, children, height, dragging, dragOver, onDragStartCard, onDragEndCard, onDropCard, onEnterCard, onLeaveCard, onHeight }: {
+  sid: string; children: ReactNode; height?: number; dragging?: boolean; dragOver?: boolean;
   onDragStartCard?: () => void; onDragEndCard?: () => void; onDropCard?: () => void;
-  onEnterCard?: () => void; onLeaveCard?: () => void;
+  onEnterCard?: () => void; onLeaveCard?: () => void; onHeight?: (h: number) => void;
 }) {
+  const startResize = (e: React.PointerEvent) => {
+    e.preventDefault();
+    const el = e.currentTarget as HTMLElement;
+    try { el.setPointerCapture(e.pointerId); } catch { /* synthetic events */ }
+    const startY = e.clientY;
+    const sec = el.closest("section") as HTMLElement;
+    const startH = sec.getBoundingClientRect().height;
+    const move = (ev: PointerEvent) => {
+      onHeight?.(Math.max(180, Math.round(startH + ev.clientY - startY)));
+    };
+    const up = () => {
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+    };
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+  };
   const meta = SEC.find((s) => s.id === sid)!;
   const { cat = "", id = "" } = useParams();
   const [, bump] = useState(0);
@@ -65,13 +84,14 @@ function Section({ sid, children, dragging, dragOver, onDragStartCard, onDragEnd
   const done = sectionDone(cat, id, sid);
   return (
     <section id={sid}
+      style={{ height: height ?? DEFAULT_H }}
       onDragOver={(e) => { if (onDropCard) e.preventDefault(); }}
       onDragEnter={(e) => { if (onEnterCard) { e.preventDefault(); onEnterCard(); } }}
       onDragLeave={(e) => {
         if (onLeaveCard && !(e.currentTarget.contains(e.relatedTarget as Node))) onLeaveCard();
       }}
       onDrop={(e) => { if (onDropCard) { e.preventDefault(); onDropCard(); } }}
-      className={`card scroll-mt-20 p-4 ${
+      className={`card scroll-mt-20 flex flex-col overflow-hidden p-4 ${
         dragging ? "opacity-60 ring-2 ring-indigo-500"
           : dragOver ? "ring-2 ring-amber-400" : ""
       }`}>
@@ -101,7 +121,13 @@ function Section({ sid, children, dragging, dragOver, onDragStartCard, onDragEnd
           {done ? "✓ 已熟練" : "標記已學"}
         </button>
       </div>
-      {children}
+      <div className="min-h-0 flex-1 overflow-y-auto pr-1">{children}</div>
+      <div
+        onPointerDown={startResize}
+        title="拖曳調整區塊高度"
+        className="mt-2 flex shrink-0 cursor-ns-resize items-center justify-center rounded bg-slate-200/70 py-1 hover:bg-slate-300/70 dark:bg-slate-700/60 dark:hover:bg-slate-600/60">
+        <span className="h-1 w-12 rounded-full bg-slate-400 dark:bg-slate-500" />
+      </div>
     </section>
   );
 }
@@ -118,6 +144,7 @@ export default function Module() {
   const [order, setOrder] = useState<string[] | null>(null);
   const [dragging, setDragging] = useState<string | null>(null);
   const [overSid, setOverSid] = useState<string | null>(null);
+  const [heights, setHeights] = useState<Record<string, number> | null>(null);
   const dragRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -147,6 +174,16 @@ export default function Module() {
     if (order) localStorage.setItem(layoutKey(cat, id), JSON.stringify(order));
   }, [order, cat, id]);
 
+  useEffect(() => {
+    let raw: unknown = null;
+    try { raw = JSON.parse(localStorage.getItem(heightsKey(cat, id)) || "null"); }
+    catch { raw = null; }
+    setHeights(raw && typeof raw === "object" ? (raw as Record<string, number>) : null);
+  }, [cat, id]);
+  useEffect(() => {
+    if (heights) localStorage.setItem(heightsKey(cat, id), JSON.stringify(heights));
+  }, [heights, cat, id]);
+
   const swap = (target: string) => {
     const d = dragRef.current;
     dragRef.current = null;
@@ -164,6 +201,8 @@ export default function Module() {
   };
   const resetLayout = () => {
     localStorage.removeItem(layoutKey(cat, id));
+    localStorage.removeItem(heightsKey(cat, id));
+    setHeights(null);
     setOrder(SEC.map((s) => s.id));
   };
 
@@ -202,7 +241,7 @@ export default function Module() {
   };
 
   const S = (sid: string, children: ReactNode) => (
-    <Section sid={sid} dragging={dragging === sid} dragOver={overSid === sid}
+    <Section sid={sid} height={heights?.[sid]} onHeight={(h) => setHeights((p) => ({ ...(p || {}), [sid]: h }))} dragging={dragging === sid} dragOver={overSid === sid}
       onDragStartCard={() => { dragRef.current = sid; setDragging(sid); }}
       onDragEndCard={() => { setDragging(null); setOverSid(null); }}
       onDropCard={() => { setOverSid(null); swap(sid); }}
