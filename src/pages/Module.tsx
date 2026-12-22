@@ -261,7 +261,7 @@ export default function Module() {
   };
 
   const grid = (
-    <div className="grid grid-cols-2 items-start gap-4 lg:grid-cols-3 xl:grid-cols-4">
+    <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2 xl:grid-cols-3">
       {(order || SEC.map((s) => s.id)).map((sid) => blocks[sid]).filter(Boolean)}
     </div>
   );
