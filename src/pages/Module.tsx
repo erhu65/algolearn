@@ -77,7 +77,7 @@ function Section({ sid, children, dragging, onDragStartCard, onDragEndCard, onDr
           <div className="min-w-0">
             <h2 className="truncate text-lg font-bold">{meta.zh}</h2>
             {meta.stage && (
-              <div className="truncate text-[11px] font-medium tracking-wide text-indigo-400 dark:text-indigo-300">
+              <div className="truncate text-xs font-medium tracking-wide text-indigo-400 dark:text-indigo-300">
                 {meta.stage}
               </div>
             )}
@@ -273,7 +273,7 @@ export default function Module() {
           <div className="text-lg font-bold">{meta.title_zh}</div>
           <div className="flex flex-wrap gap-1">
             {meta.tags.map((t) => (
-              <span key={t} className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-500 dark:bg-slate-800">
+              <span key={t} className="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-500 dark:bg-slate-800">
                 {t}
               </span>
             ))}

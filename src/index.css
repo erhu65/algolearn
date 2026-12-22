@@ -61,3 +61,6 @@ html.dark .algolearn-sync-line {
   margin-left: 4px;
   width: 3px !important;
 }
+
+/* 2026-12-22 Peter: 字體都再放大一些 → root 16px→17px */
+html { font-size: 17px; }
