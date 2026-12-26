@@ -12,10 +12,10 @@
   "simulator": "stack",
   "learning_objectives": [
     "説明 Stack 的 LIFO 性質與 push／pop／peek 操作",
-    "能手跑堆疊的連續操作並画出每一步狀態",
-    "理解为什么 push／pop／peek 都是 O(1)",
-    "能识别生活與系統中的 stack 應用（undo、call stack、瀏覽器）",
-    "能用 list／array 實作 stack 並处理 underflow"
+    "能手跑堆疊的連續操作並畫出每一步狀態",
+    "理解爲什麼 push／pop／peek 都是 O(1)",
+    "能識別生活與系統中的 stack 應用（undo、call stack、瀏覽器）",
+    "能用 list／array 實作 stack 並處理 underflow"
   ],
   "sections": ["story", "video", "objectives", "intuition", "simulator", "algorithm", "lab", "complexity", "quiz", "summary", "knowledge", "notes", "further"],
   "assets": {

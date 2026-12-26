@@ -68,7 +68,7 @@ export default function GraphTraverseSim() {
           <PlaybackControls />
         </div>
         <p className="mt-2 text-xs text-slate-500">
-          圖例：<span className="text-green-400">綠</span>＝已發現（#n＝發現顺序）、
+          圖例：<span className="text-green-400">綠</span>＝已發現（#n＝發現順序）、
           <span className="text-sky-400">藍</span>＝在 queue/stack 中、
           <span className="text-amber-400">金環</span>＝當前 pops
         </p>

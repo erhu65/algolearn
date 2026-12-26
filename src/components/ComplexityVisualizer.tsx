@@ -42,7 +42,7 @@ export default function ComplexityVisualizer({ highlight }: { highlight?: CurveI
   return (
     <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
       <div className="mb-2 text-sm font-semibold">
-        📈 操作次數隨 n 怎麼增長？（縱軸對數座標 — 曲線越陡，增长越快）
+        📈 操作次數隨 n 怎麼增長？（縱軸對數座標 — 曲線越陡，增長越快）
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img"
         aria-label="演算法增長率比較圖">
@@ -114,7 +114,7 @@ export default function ComplexityVisualizer({ highlight }: { highlight?: CurveI
         </div>
       </div>
       <p className="mt-2 text-xs text-slate-500">
-        n 变成 2 倍時：O(n) → 2 倍、O(n log n) → 約 2.1 倍、O(n²) →{" "}
+        n 變成 2 倍時：O(n) → 2 倍、O(n log n) → 約 2.1 倍、O(n²) →{" "}
         <b>4 倍</b>。
         {highlight === "n2" &&
           " 這就是 O(n²) 演算法在 n 變大時完全不能接受的原因 — 每一對元素都要比較一次。"}

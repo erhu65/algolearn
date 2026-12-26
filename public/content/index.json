@@ -28,7 +28,7 @@
       "in-place",
       "stable"
     ],
-    "description": "相鄰比較＋交換，较大元素一轮轮浮到末端。O(n²) 但教学最重要的排序：不变量、稳定性、提前结束优化。",
+    "description": "相鄰比較＋交換，較大元素一輪輪浮到末端。O(n²) 但教學最重要的排序：不變量、穩定性、提前結束優化。",
     "path": "algorithms/bubble-sort"
   },
   {
@@ -45,7 +45,7 @@
       "queue",
       "stack"
     ],
-    "description": "同一張圖、只有 frontier 結構不同：BFS 用 queue 一圈圈擴散（無權最短路），DFS 用 stack 一条路走到底（连通/拓扑/回溯）。双模式模拟器看 queue/stack 即時內容。",
+    "description": "同一張圖、只有 frontier 結構不同：BFS 用 queue 一圈圈擴散（無權最短路），DFS 用 stack 一條路走到底（連通/拓撲/回溯）。雙模式模擬器看 queue/stack 即時內容。",
     "path": "algorithms/bfs-vs-dfs"
   },
   {
@@ -63,7 +63,7 @@
       "data-structure",
       "undo"
     ],
-    "description": "一疊盤子的規則：push 加頂端、pop 取頂端、peek 只看。LIFO、underflow、O(1) 的由來，與 undo／call stack 應用。雙視角模拟器逐步操作＋預測挑戰。",
+    "description": "一疊盤子的規則：push 加頂端、pop 取頂端、peek 只看。LIFO、underflow、O(1) 的由來，與 undo／call stack 應用。雙視角模擬器逐步操作＋預測挑戰。",
     "path": "data-structures/stack"
   }
 ]

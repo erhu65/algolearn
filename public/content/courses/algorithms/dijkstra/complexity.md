@@ -6,7 +6,7 @@
 
 $$O\big((V+E)\log V\big)$$
 
-**推導**：每個節點恰好入堆／出堆一次（$V$ 次 extract-min，各 $O(\log V)$）；每條邊至多触发一次 decrease-key（$E$ 次，各 $O(\log V)$）→ 合計 $O((V+E)\log V)$。
+**推導**：每個節點恰好入堆／出堆一次（$V$ 次 extract-min，各 $O(\log V)$）；每條邊至多觸發一次 decrease-key（$E$ 次，各 $O(\log V)$）→ 合計 $O((V+E)\log V)$。
 
 ## 空間複雜度
 

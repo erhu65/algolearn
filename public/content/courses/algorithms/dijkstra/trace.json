@@ -114,9 +114,9 @@
    "phase": 0,
    "action": "init",
    "action_zh": "初始化",
-   "narration": "初始化：d(A)=0（自己到自己不用花成本），其他節點 d=∞（还完全不知道）。frontier={A}。",
-   "why": "我们要找 A 到所有節點的最短路徑 — 先给每个節點一个「目前最佳估计」d 和「来向」prev。",
-   "result": "第一輪从 frontier 裡 d 最小的節點開始：目前只有 A，所以先處理 A。",
+   "narration": "初始化：d(A)=0（自己到自己不用花成本），其他節點 d=∞（還完全不知道）。frontier={A}。",
+   "why": "我們要找 A 到所有節點的最短路徑 — 先給每個節點一個「目前最佳估計」d 和「來向」prev。",
+   "result": "第一輪從 frontier 裡 d 最小的節點開始：目前只有 A，所以先處理 A。",
    "codeLine": 17,
    "codeLineJs": 28,
    "node": null,
@@ -142,7 +142,7 @@
     "F": null,
     "G": null
    },
-   "remember": "∞ 的意思是「目前还没找到任何路」，不是「永远到不了」。",
+   "remember": "∞ 的意思是「目前還沒找到任何路」，不是「永遠到不了」。",
    "concept": "frontier"
   },
   {
@@ -150,9 +150,9 @@
    "phase": 1,
    "action": "select",
    "action_zh": "選取最小",
-   "narration": "從 frontier 选出目前估计最小的節點 A（d=0）。",
-   "why": "每輪处理「目前最可信」的節點 — 它的估计最不可能被推翻。",
-   "result": "接下来把 A 标记为確定。",
+   "narration": "從 frontier 選出目前估計最小的節點 A（d=0）。",
+   "why": "每輪處理「目前最可信」的節點 — 它的估計最不可能被推翻。",
+   "result": "接下來把 A 標記爲確定。",
    "codeLine": 21,
    "codeLineJs": 31,
    "node": "A",
@@ -178,7 +178,7 @@
     "F": null,
     "G": null
    },
-   "remember": "這是貪心選擇：每輪都挑 frontier 中 d 最小的。实作用优先队列（min-heap）维护 frontier。",
+   "remember": "這是貪心選擇：每輪都挑 frontier 中 d 最小的。實作用優先隊列（min-heap）維護 frontier。",
    "concept": "greedy"
   },
   {
@@ -187,8 +187,8 @@
    "action": "confirm",
    "action_zh": "確定",
    "narration": "確定 A：d(A)=0 已是最終值，之後不再更新。",
-   "why": "所有边权都是非负数 → 任何绕远路的花费只会更多，不可能比 0 更短到达 A。",
-   "result": "现在用 A 来鬆弛它的邻居：试试「先到 A 再去邻居」会不会更便宜。",
+   "why": "所有邊權都是非負數 → 任何繞遠路的花費只會更多，不可能比 0 更短到達 A。",
+   "result": "現在用 A 來鬆弛它的鄰居：試試「先到 A 再去鄰居」會不會更便宜。",
    "codeLine": 24,
    "codeLineJs": 33,
    "node": "A",
@@ -214,7 +214,7 @@
     "F": null,
     "G": null
    },
-   "remember": "「確定後不再更新」是 Dijkstra 正确性的核心 — 也是它不能处理负权边的原因。",
+   "remember": "「確定後不再更新」是 Dijkstra 正確性的核心 — 也是它不能處理負權邊的原因。",
    "concept": "finalized"
   },
   {
@@ -223,8 +223,8 @@
    "action": "relax",
    "action_zh": "鬆弛",
    "narration": "鬆弛 A→B：走「…A→B」= 0+4 = 4，比目前的 d(B)=∞ 更短 → 更新。",
-   "why": "绕经 A 更便宜 → 把 B 的最佳估计改成 4，并记住来向 prev(B)=A。",
-   "result": "d(B) 变成 4；B 还在 frontier 裡等待被確定。",
+   "why": "繞經 A 更便宜 → 把 B 的最佳估計改成 4，並記住來向 prev(B)=A。",
+   "result": "d(B) 變成 4；B 還在 frontier 裡等待被確定。",
    "codeLine": 27,
    "codeLineJs": 35,
    "node": "B",
@@ -252,7 +252,7 @@
     "F": null,
     "G": null
    },
-   "remember": "鬆弛 = 用一条边改善邻居的估计。prev 记录来向，最后用它回溯出完整路径。",
+   "remember": "鬆弛 = 用一條邊改善鄰居的估計。prev 記錄來向，最後用它回溯出完整路徑。",
    "concept": "relaxation",
    "relax": {
     "from": "A",
@@ -267,8 +267,8 @@
    "action": "relax",
    "action_zh": "鬆弛",
    "narration": "鬆弛 A→C：走「…A→C」= 0+2 = 2，比目前的 d(C)=∞ 更短 → 更新。",
-   "why": "绕经 A 更便宜 → 把 C 的最佳估计改成 2，并记住来向 prev(C)=A。",
-   "result": "d(C) 变成 2；C 还在 frontier 裡等待被確定。",
+   "why": "繞經 A 更便宜 → 把 C 的最佳估計改成 2，並記住來向 prev(C)=A。",
+   "result": "d(C) 變成 2；C 還在 frontier 裡等待被確定。",
    "codeLine": 27,
    "codeLineJs": 35,
    "node": "C",
@@ -297,7 +297,7 @@
     "F": null,
     "G": null
    },
-   "remember": "鬆弛 = 用一条边改善邻居的估计。prev 记录来向，最后用它回溯出完整路径。",
+   "remember": "鬆弛 = 用一條邊改善鄰居的估計。prev 記錄來向，最後用它回溯出完整路徑。",
    "concept": "relaxation",
    "relax": {
     "from": "A",
@@ -311,9 +311,9 @@
    "phase": 2,
    "action": "select",
    "action_zh": "選取最小",
-   "narration": "從 frontier 选出目前估计最小的節點 C（d=2）。",
-   "why": "每輪处理「目前最可信」的節點 — 它的估计最不可能被推翻。",
-   "result": "接下来把 C 标记为確定。",
+   "narration": "從 frontier 選出目前估計最小的節點 C（d=2）。",
+   "why": "每輪處理「目前最可信」的節點 — 它的估計最不可能被推翻。",
+   "result": "接下來把 C 標記爲確定。",
    "codeLine": 21,
    "codeLineJs": 31,
    "node": "C",
@@ -342,7 +342,7 @@
     "F": null,
     "G": null
    },
-   "remember": "這是貪心選擇：每輪都挑 frontier 中 d 最小的。实作用优先队列（min-heap）维护 frontier。",
+   "remember": "這是貪心選擇：每輪都挑 frontier 中 d 最小的。實作用優先隊列（min-heap）維護 frontier。",
    "concept": "greedy"
   },
   {
@@ -351,8 +351,8 @@
    "action": "confirm",
    "action_zh": "確定",
    "narration": "確定 C：d(C)=2 已是最終值，之後不再更新。",
-   "why": "所有边权都是非负数 → 任何绕远路的花费只会更多，不可能比 2 更短到达 C。",
-   "result": "现在用 C 来鬆弛它的邻居：试试「先到 C 再去邻居」会不会更便宜。",
+   "why": "所有邊權都是非負數 → 任何繞遠路的花費只會更多，不可能比 2 更短到達 C。",
+   "result": "現在用 C 來鬆弛它的鄰居：試試「先到 C 再去鄰居」會不會更便宜。",
    "codeLine": 24,
    "codeLineJs": 33,
    "node": "C",
@@ -381,7 +381,7 @@
     "F": null,
     "G": null
    },
-   "remember": "「確定後不再更新」是 Dijkstra 正确性的核心 — 也是它不能处理负权边的原因。",
+   "remember": "「確定後不再更新」是 Dijkstra 正確性的核心 — 也是它不能處理負權邊的原因。",
    "concept": "finalized"
   },
   {
@@ -390,8 +390,8 @@
    "action": "relax",
    "action_zh": "鬆弛",
    "narration": "鬆弛 C→B：走「…C→B」= 2+1 = 3，比目前的 d(B)=4 更短 → 更新。",
-   "why": "绕经 C 更便宜 → 把 B 的最佳估计改成 3，并记住来向 prev(B)=C。",
-   "result": "d(B) 变成 3；B 还在 frontier 裡等待被確定。",
+   "why": "繞經 C 更便宜 → 把 B 的最佳估計改成 3，並記住來向 prev(B)=C。",
+   "result": "d(B) 變成 3；B 還在 frontier 裡等待被確定。",
    "codeLine": 27,
    "codeLineJs": 35,
    "node": "B",
@@ -420,7 +420,7 @@
     "F": null,
     "G": null
    },
-   "remember": "鬆弛 = 用一条边改善邻居的估计。prev 记录来向，最后用它回溯出完整路径。",
+   "remember": "鬆弛 = 用一條邊改善鄰居的估計。prev 記錄來向，最後用它回溯出完整路徑。",
    "concept": "relaxation",
    "relax": {
     "from": "C",
@@ -435,8 +435,8 @@
    "action": "relax",
    "action_zh": "鬆弛",
    "narration": "鬆弛 C→E：走「…C→E」= 2+5 = 7，比目前的 d(E)=∞ 更短 → 更新。",
-   "why": "绕经 C 更便宜 → 把 E 的最佳估计改成 7，并记住来向 prev(E)=C。",
-   "result": "d(E) 变成 7；E 还在 frontier 裡等待被確定。",
+   "why": "繞經 C 更便宜 → 把 E 的最佳估計改成 7，並記住來向 prev(E)=C。",
+   "result": "d(E) 變成 7；E 還在 frontier 裡等待被確定。",
    "codeLine": 27,
    "codeLineJs": 35,
    "node": "E",
@@ -466,7 +466,7 @@
     "F": null,
     "G": null
    },
-   "remember": "鬆弛 = 用一条边改善邻居的估计。prev 记录来向，最后用它回溯出完整路径。",
+   "remember": "鬆弛 = 用一條邊改善鄰居的估計。prev 記錄來向，最後用它回溯出完整路徑。",
    "concept": "relaxation",
    "relax": {
     "from": "C",
@@ -480,9 +480,9 @@
    "phase": 3,
    "action": "select",
    "action_zh": "選取最小",
-   "narration": "從 frontier 选出目前估计最小的節點 B（d=3）。",
-   "why": "每輪处理「目前最可信」的節點 — 它的估计最不可能被推翻。",
-   "result": "接下来把 B 标记为確定。",
+   "narration": "從 frontier 選出目前估計最小的節點 B（d=3）。",
+   "why": "每輪處理「目前最可信」的節點 — 它的估計最不可能被推翻。",
+   "result": "接下來把 B 標記爲確定。",
    "codeLine": 21,
    "codeLineJs": 31,
    "node": "B",
@@ -512,7 +512,7 @@
     "F": null,
     "G": null
    },
-   "remember": "這是貪心選擇：每輪都挑 frontier 中 d 最小的。实作用优先队列（min-heap）维护 frontier。",
+   "remember": "這是貪心選擇：每輪都挑 frontier 中 d 最小的。實作用優先隊列（min-heap）維護 frontier。",
    "concept": "greedy"
   },
   {
@@ -521,8 +521,8 @@
    "action": "confirm",
    "action_zh": "確定",
    "narration": "確定 B：d(B)=3 已是最終值，之後不再更新。",
-   "why": "所有边权都是非负数 → 任何绕远路的花费只会更多，不可能比 3 更短到达 B。",
-   "result": "现在用 B 来鬆弛它的邻居：试试「先到 B 再去邻居」会不会更便宜。",
+   "why": "所有邊權都是非負數 → 任何繞遠路的花費只會更多，不可能比 3 更短到達 B。",
+   "result": "現在用 B 來鬆弛它的鄰居：試試「先到 B 再去鄰居」會不會更便宜。",
    "codeLine": 24,
    "codeLineJs": 33,
    "node": "B",
@@ -552,7 +552,7 @@
     "F": null,
     "G": null
    },
-   "remember": "「確定後不再更新」是 Dijkstra 正确性的核心 — 也是它不能处理负权边的原因。",
+   "remember": "「確定後不再更新」是 Dijkstra 正確性的核心 — 也是它不能處理負權邊的原因。",
    "concept": "finalized"
   },
   {
@@ -561,8 +561,8 @@
    "action": "relax",
    "action_zh": "鬆弛",
    "narration": "鬆弛 B→D：走「…B→D」= 3+8 = 11，比目前的 d(D)=∞ 更短 → 更新。",
-   "why": "绕经 B 更便宜 → 把 D 的最佳估计改成 11，并记住来向 prev(D)=B。",
-   "result": "d(D) 变成 11；D 还在 frontier 裡等待被確定。",
+   "why": "繞經 B 更便宜 → 把 D 的最佳估計改成 11，並記住來向 prev(D)=B。",
+   "result": "d(D) 變成 11；D 還在 frontier 裡等待被確定。",
    "codeLine": 27,
    "codeLineJs": 35,
    "node": "D",
@@ -593,7 +593,7 @@
     "F": null,
     "G": null
    },
-   "remember": "鬆弛 = 用一条边改善邻居的估计。prev 记录来向，最后用它回溯出完整路径。",
+   "remember": "鬆弛 = 用一條邊改善鄰居的估計。prev 記錄來向，最後用它回溯出完整路徑。",
    "concept": "relaxation",
    "relax": {
     "from": "B",
@@ -608,8 +608,8 @@
    "action": "relax",
    "action_zh": "鬆弛",
    "narration": "鬆弛 B→E：走「…B→E」= 3+3 = 6，比目前的 d(E)=7 更短 → 更新。",
-   "why": "绕经 B 更便宜 → 把 E 的最佳估计改成 6，并记住来向 prev(E)=B。",
-   "result": "d(E) 变成 6；E 还在 frontier 裡等待被確定。",
+   "why": "繞經 B 更便宜 → 把 E 的最佳估計改成 6，並記住來向 prev(E)=B。",
+   "result": "d(E) 變成 6；E 還在 frontier 裡等待被確定。",
    "codeLine": 27,
    "codeLineJs": 35,
    "node": "E",
@@ -640,7 +640,7 @@
     "F": null,
     "G": null
    },
-   "remember": "鬆弛 = 用一条边改善邻居的估计。prev 记录来向，最后用它回溯出完整路径。",
+   "remember": "鬆弛 = 用一條邊改善鄰居的估計。prev 記錄來向，最後用它回溯出完整路徑。",
    "concept": "relaxation",
    "relax": {
     "from": "B",
@@ -654,9 +654,9 @@
    "phase": 4,
    "action": "select",
    "action_zh": "選取最小",
-   "narration": "從 frontier 选出目前估计最小的節點 E（d=6）。",
-   "why": "每輪处理「目前最可信」的節點 — 它的估计最不可能被推翻。",
-   "result": "接下来把 E 标记为確定。",
+   "narration": "從 frontier 選出目前估計最小的節點 E（d=6）。",
+   "why": "每輪處理「目前最可信」的節點 — 它的估計最不可能被推翻。",
+   "result": "接下來把 E 標記爲確定。",
    "codeLine": 21,
    "codeLineJs": 31,
    "node": "E",
@@ -687,7 +687,7 @@
     "F": null,
     "G": null
    },
-   "remember": "這是貪心選擇：每輪都挑 frontier 中 d 最小的。实作用优先队列（min-heap）维护 frontier。",
+   "remember": "這是貪心選擇：每輪都挑 frontier 中 d 最小的。實作用優先隊列（min-heap）維護 frontier。",
    "concept": "greedy"
   },
   {
@@ -696,8 +696,8 @@
    "action": "confirm",
    "action_zh": "確定",
    "narration": "確定 E：d(E)=6 已是最終值，之後不再更新。",
-   "why": "所有边权都是非负数 → 任何绕远路的花费只会更多，不可能比 6 更短到达 E。",
-   "result": "现在用 E 来鬆弛它的邻居：试试「先到 E 再去邻居」会不会更便宜。",
+   "why": "所有邊權都是非負數 → 任何繞遠路的花費只會更多，不可能比 6 更短到達 E。",
+   "result": "現在用 E 來鬆弛它的鄰居：試試「先到 E 再去鄰居」會不會更便宜。",
    "codeLine": 24,
    "codeLineJs": 33,
    "node": "E",
@@ -728,7 +728,7 @@
     "F": null,
     "G": null
    },
-   "remember": "「確定後不再更新」是 Dijkstra 正确性的核心 — 也是它不能处理负权边的原因。",
+   "remember": "「確定後不再更新」是 Dijkstra 正確性的核心 — 也是它不能處理負權邊的原因。",
    "concept": "finalized"
   },
   {
@@ -737,8 +737,8 @@
    "action": "relax",
    "action_zh": "鬆弛",
    "narration": "鬆弛 E→D：走「…E→D」= 6+4 = 10，比目前的 d(D)=11 更短 → 更新。",
-   "why": "绕经 E 更便宜 → 把 D 的最佳估计改成 10，并记住来向 prev(D)=E。",
-   "result": "d(D) 变成 10；D 还在 frontier 裡等待被確定。",
+   "why": "繞經 E 更便宜 → 把 D 的最佳估計改成 10，並記住來向 prev(D)=E。",
+   "result": "d(D) 變成 10；D 還在 frontier 裡等待被確定。",
    "codeLine": 27,
    "codeLineJs": 35,
    "node": "D",
@@ -769,7 +769,7 @@
     "F": null,
     "G": null
    },
-   "remember": "鬆弛 = 用一条边改善邻居的估计。prev 记录来向，最后用它回溯出完整路径。",
+   "remember": "鬆弛 = 用一條邊改善鄰居的估計。prev 記錄來向，最後用它回溯出完整路徑。",
    "concept": "relaxation",
    "relax": {
     "from": "E",
@@ -784,8 +784,8 @@
    "action": "relax",
    "action_zh": "鬆弛",
    "narration": "鬆弛 E→F：走「…E→F」= 6+12 = 18，比目前的 d(F)=∞ 更短 → 更新。",
-   "why": "绕经 E 更便宜 → 把 F 的最佳估计改成 18，并记住来向 prev(F)=E。",
-   "result": "d(F) 变成 18；F 还在 frontier 裡等待被確定。",
+   "why": "繞經 E 更便宜 → 把 F 的最佳估計改成 18，並記住來向 prev(F)=E。",
+   "result": "d(F) 變成 18；F 還在 frontier 裡等待被確定。",
    "codeLine": 27,
    "codeLineJs": 35,
    "node": "F",
@@ -817,7 +817,7 @@
     "F": "E",
     "G": null
    },
-   "remember": "鬆弛 = 用一条边改善邻居的估计。prev 记录来向，最后用它回溯出完整路径。",
+   "remember": "鬆弛 = 用一條邊改善鄰居的估計。prev 記錄來向，最後用它回溯出完整路徑。",
    "concept": "relaxation",
    "relax": {
     "from": "E",
@@ -832,8 +832,8 @@
    "action": "relax",
    "action_zh": "鬆弛",
    "narration": "鬆弛 E→G：走「…E→G」= 6+10 = 16，比目前的 d(G)=∞ 更短 → 更新。",
-   "why": "绕经 E 更便宜 → 把 G 的最佳估计改成 16，并记住来向 prev(G)=E。",
-   "result": "d(G) 变成 16；G 还在 frontier 裡等待被確定。",
+   "why": "繞經 E 更便宜 → 把 G 的最佳估計改成 16，並記住來向 prev(G)=E。",
+   "result": "d(G) 變成 16；G 還在 frontier 裡等待被確定。",
    "codeLine": 27,
    "codeLineJs": 35,
    "node": "G",
@@ -866,7 +866,7 @@
     "F": "E",
     "G": "E"
    },
-   "remember": "鬆弛 = 用一条边改善邻居的估计。prev 记录来向，最后用它回溯出完整路径。",
+   "remember": "鬆弛 = 用一條邊改善鄰居的估計。prev 記錄來向，最後用它回溯出完整路徑。",
    "concept": "relaxation",
    "relax": {
     "from": "E",
@@ -880,9 +880,9 @@
    "phase": 5,
    "action": "select",
    "action_zh": "選取最小",
-   "narration": "從 frontier 选出目前估计最小的節點 D（d=10）。",
-   "why": "每輪处理「目前最可信」的節點 — 它的估计最不可能被推翻。",
-   "result": "接下来把 D 标记为確定。",
+   "narration": "從 frontier 選出目前估計最小的節點 D（d=10）。",
+   "why": "每輪處理「目前最可信」的節點 — 它的估計最不可能被推翻。",
+   "result": "接下來把 D 標記爲確定。",
    "codeLine": 21,
    "codeLineJs": 31,
    "node": "D",
@@ -915,7 +915,7 @@
     "F": "E",
     "G": "E"
    },
-   "remember": "這是貪心選擇：每輪都挑 frontier 中 d 最小的。实作用优先队列（min-heap）维护 frontier。",
+   "remember": "這是貪心選擇：每輪都挑 frontier 中 d 最小的。實作用優先隊列（min-heap）維護 frontier。",
    "concept": "greedy"
   },
   {
@@ -924,8 +924,8 @@
    "action": "confirm",
    "action_zh": "確定",
    "narration": "確定 D：d(D)=10 已是最終值，之後不再更新。",
-   "why": "所有边权都是非负数 → 任何绕远路的花费只会更多，不可能比 10 更短到达 D。",
-   "result": "现在用 D 来鬆弛它的邻居：试试「先到 D 再去邻居」会不会更便宜。",
+   "why": "所有邊權都是非負數 → 任何繞遠路的花費只會更多，不可能比 10 更短到達 D。",
+   "result": "現在用 D 來鬆弛它的鄰居：試試「先到 D 再去鄰居」會不會更便宜。",
    "codeLine": 24,
    "codeLineJs": 33,
    "node": "D",
@@ -958,7 +958,7 @@
     "F": "E",
     "G": "E"
    },
-   "remember": "「確定後不再更新」是 Dijkstra 正确性的核心 — 也是它不能处理负权边的原因。",
+   "remember": "「確定後不再更新」是 Dijkstra 正確性的核心 — 也是它不能處理負權邊的原因。",
    "concept": "finalized"
   },
   {
@@ -967,8 +967,8 @@
    "action": "relax",
    "action_zh": "鬆弛",
    "narration": "鬆弛 D→G：走「…D→G」= 10+5 = 15，比目前的 d(G)=16 更短 → 更新。",
-   "why": "绕经 D 更便宜 → 把 G 的最佳估计改成 15，并记住来向 prev(G)=D。",
-   "result": "d(G) 变成 15；G 还在 frontier 裡等待被確定。",
+   "why": "繞經 D 更便宜 → 把 G 的最佳估計改成 15，並記住來向 prev(G)=D。",
+   "result": "d(G) 變成 15；G 還在 frontier 裡等待被確定。",
    "codeLine": 27,
    "codeLineJs": 35,
    "node": "G",
@@ -1001,7 +1001,7 @@
     "F": "E",
     "G": "D"
    },
-   "remember": "鬆弛 = 用一条边改善邻居的估计。prev 记录来向，最后用它回溯出完整路径。",
+   "remember": "鬆弛 = 用一條邊改善鄰居的估計。prev 記錄來向，最後用它回溯出完整路徑。",
    "concept": "relaxation",
    "relax": {
     "from": "D",
@@ -1015,9 +1015,9 @@
    "phase": 6,
    "action": "select",
    "action_zh": "選取最小",
-   "narration": "從 frontier 选出目前估计最小的節點 G（d=15）。",
-   "why": "每輪处理「目前最可信」的節點 — 它的估计最不可能被推翻。",
-   "result": "接下来把 G 标记为確定。",
+   "narration": "從 frontier 選出目前估計最小的節點 G（d=15）。",
+   "why": "每輪處理「目前最可信」的節點 — 它的估計最不可能被推翻。",
+   "result": "接下來把 G 標記爲確定。",
    "codeLine": 21,
    "codeLineJs": 31,
    "node": "G",
@@ -1050,7 +1050,7 @@
     "F": "E",
     "G": "D"
    },
-   "remember": "這是貪心選擇：每輪都挑 frontier 中 d 最小的。实作用优先队列（min-heap）维护 frontier。",
+   "remember": "這是貪心選擇：每輪都挑 frontier 中 d 最小的。實作用優先隊列（min-heap）維護 frontier。",
    "concept": "greedy"
   },
   {
@@ -1059,8 +1059,8 @@
    "action": "confirm",
    "action_zh": "確定",
    "narration": "確定 G：d(G)=15 已是最終值，之後不再更新。",
-   "why": "所有边权都是非负数 → 任何绕远路的花费只会更多，不可能比 15 更短到达 G。",
-   "result": "现在用 G 来鬆弛它的邻居：试试「先到 G 再去邻居」会不会更便宜。",
+   "why": "所有邊權都是非負數 → 任何繞遠路的花費只會更多，不可能比 15 更短到達 G。",
+   "result": "現在用 G 來鬆弛它的鄰居：試試「先到 G 再去鄰居」會不會更便宜。",
    "codeLine": 24,
    "codeLineJs": 33,
    "node": "G",
@@ -1093,7 +1093,7 @@
     "F": "E",
     "G": "D"
    },
-   "remember": "「確定後不再更新」是 Dijkstra 正确性的核心 — 也是它不能处理负权边的原因。",
+   "remember": "「確定後不再更新」是 Dijkstra 正確性的核心 — 也是它不能處理負權邊的原因。",
    "concept": "finalized"
   },
   {
@@ -1101,9 +1101,9 @@
    "phase": 7,
    "action": "select",
    "action_zh": "選取最小",
-   "narration": "從 frontier 选出目前估计最小的節點 F（d=18）。",
-   "why": "每輪处理「目前最可信」的節點 — 它的估计最不可能被推翻。",
-   "result": "接下来把 F 标记为確定。",
+   "narration": "從 frontier 選出目前估計最小的節點 F（d=18）。",
+   "why": "每輪處理「目前最可信」的節點 — 它的估計最不可能被推翻。",
+   "result": "接下來把 F 標記爲確定。",
    "codeLine": 21,
    "codeLineJs": 31,
    "node": "F",
@@ -1136,7 +1136,7 @@
     "F": "E",
     "G": "D"
    },
-   "remember": "這是貪心選擇：每輪都挑 frontier 中 d 最小的。实作用优先队列（min-heap）维护 frontier。",
+   "remember": "這是貪心選擇：每輪都挑 frontier 中 d 最小的。實作用優先隊列（min-heap）維護 frontier。",
    "concept": "greedy"
   },
   {
@@ -1145,8 +1145,8 @@
    "action": "confirm",
    "action_zh": "確定",
    "narration": "確定 F：d(F)=18 已是最終值，之後不再更新。",
-   "why": "所有边权都是非负数 → 任何绕远路的花费只会更多，不可能比 18 更短到达 F。",
-   "result": "现在用 F 来鬆弛它的邻居：试试「先到 F 再去邻居」会不会更便宜。",
+   "why": "所有邊權都是非負數 → 任何繞遠路的花費只會更多，不可能比 18 更短到達 F。",
+   "result": "現在用 F 來鬆弛它的鄰居：試試「先到 F 再去鄰居」會不會更便宜。",
    "codeLine": 24,
    "codeLineJs": 33,
    "node": "F",
@@ -1178,7 +1178,7 @@
     "F": "E",
     "G": "D"
    },
-   "remember": "「確定後不再更新」是 Dijkstra 正确性的核心 — 也是它不能处理负权边的原因。",
+   "remember": "「確定後不再更新」是 Dijkstra 正確性的核心 — 也是它不能處理負權邊的原因。",
    "concept": "finalized"
   },
   {
@@ -1186,9 +1186,9 @@
    "phase": 8,
    "action": "path",
    "action_zh": "回溯路徑",
-   "narration": "沿 prev 回溯：G ← D ← E ← B ← C ← A，反転得到最短路徑 A→C→B→E→D→G，总成本 15。",
-   "why": "dist 表只给了「长度」；prev 记录了「最后一步从谁而来」，连起来就是完整路径。",
-   "result": "対照 algorithm.md 的逐輪表格：每一輪的確定与鬆弛动作都一致。",
+   "narration": "沿 prev 回溯：G ← D ← E ← B ← C ← A，反転得到最短路徑 A→C→B→E→D→G，總成本 15。",
+   "why": "dist 表只給了「長度」；prev 記錄了「最後一步從誰而來」，連起來就是完整路徑。",
+   "result": "対照 algorithm.md 的逐輪表格：每一輪的確定與鬆弛動作都一致。",
    "codeLine": 38,
    "codeLineJs": 47,
    "node": null,
@@ -1220,7 +1220,7 @@
     "F": "E",
     "G": "D"
    },
-   "remember": "直觉路线 A→B→D→G 成本 4+8+5=17 > 15 — Dijkstra 不会被「看起来顺」的路線骗。",
+   "remember": "直覺路線 A→B→D→G 成本 4+8+5=17 > 15 — Dijkstra 不會被「看起來順」的路線騙。",
    "concept": "predecessor"
   }
  ],
@@ -1280,7 +1280,7 @@
    "title": "第 6 輪：確定 G",
    "points": [
     "確定 G（d=15）",
-    "G 的邻居都已確定 → 没有可鬆弛的边",
+    "G 的鄰居都已確定 → 沒有可鬆弛的邊",
     "已確定：A、C、B、E、D、G"
    ]
   },
@@ -1289,7 +1289,7 @@
    "title": "第 7 輪：確定 F",
    "points": [
     "確定 F（d=18）",
-    "F 的邻居都已確定 → 没有可鬆弛的边",
+    "F 的鄰居都已確定 → 沒有可鬆弛的邊",
     "已確定：A、C、B、E、D、G、F"
    ]
   }
@@ -1297,55 +1297,55 @@
  "predictions": [
   {
    "after": 1,
-   "question": "第一輪会確定哪个節點？",
+   "question": "第一輪會確定哪個節點？",
    "options": [
     "A — frontier 只有它，d=0 最小",
-    "B — 因为 A→B 的边权 4 看起来像「近路」",
-    "C — 因为 C 在图上看比較近",
-    "随机挑一个"
+    "B — 因爲 A→B 的邊權 4 看起來像「近路」",
+    "C — 因爲 C 在圖上看比較近",
+    "隨機挑一個"
    ],
    "answer": 0,
-   "explain": "frontier 裡只有 A（d=0 最小）→ 第一輪確定 A，然后从 A 鬆弛出 B=4、C=2。",
-   "misconception": "「图上看起来近」不等于 d 小 — 比较的是累计距离，不是边数或几何距离。"
+   "explain": "frontier 裡只有 A（d=0 最小）→ 第一輪確定 A，然後從 A 鬆弛出 B=4、C=2。",
+   "misconception": "「圖上看起來近」不等於 d 小 — 比較的是累計距離，不是邊數或幾何距離。"
   },
   {
    "after": 8,
-   "question": "d(B) 从 4 变成 3。这对后续执行有什么影响？",
+   "question": "d(B) 從 4 變成 3。這對後續執行有什麼影響？",
    "options": [
-    "B 会成为 frontier 最小 → 下一輪更早被處理和確定",
-    "B 的 dist 会变大",
-    "没有影响 — B 还是按原顺序",
-    "需要重跑整个算法"
+    "B 會成爲 frontier 最小 → 下一輪更早被處理和確定",
+    "B 的 dist 會變大",
+    "沒有影響 — B 還是按原順序",
+    "需要重跑整個算法"
    ],
    "answer": 0,
-   "explain": "d(B)=3 < d(E)=7 → 下一輪先確定 B，再从 B 鬆弛：B→E = 3+3 = 6 < 7 → d(E) 又降到 6。dist 的每一次改善都会改变后续的选取顺序。",
-   "misconception": "以为 dist 表只是「显示用」— 它直接决定每輪选谁。"
+   "explain": "d(B)=3 < d(E)=7 → 下一輪先確定 B，再從 B 鬆弛：B→E = 3+3 = 6 < 7 → d(E) 又降到 6。dist 的每一次改善都會改變後續的選取順序。",
+   "misconception": "以爲 dist 表只是「顯示用」— 它直接決定每輪選誰。"
   },
   {
    "after": 11,
-   "question": "下一輪会確定 d=6 的 E。確定 E 之后，d(D) 会变成多少？",
+   "question": "下一輪會確定 d=6 的 E。確定 E 之後，d(D) 會變成多少？",
    "options": [
-    "11 — 经由 B（3+8）",
-    "10 — 经由 E（6+4）",
-    "12 — 经由 C",
-    "不变，还是 11"
+    "11 — 經由 B（3+8）",
+    "10 — 經由 E（6+4）",
+    "12 — 經由 C",
+    "不變，還是 11"
    ],
    "answer": 1,
-   "explain": "E 確定时会鬆弛 E→D：6+4=10 < 11 → d(D)=10、prev(D)=E。绕经 E 比走 B→D 的贵边（8）便宜。",
-   "misconception": "直觉路线 A→B→D（4+8=12）比 A→C→B→E→D（2+1+3+4=10）贵 — 贪心陷阱。"
+   "explain": "E 確定時會鬆弛 E→D：6+4=10 < 11 → d(D)=10、prev(D)=E。繞經 E 比走 B→D 的貴邊（8）便宜。",
+   "misconception": "直覺路線 A→B→D（4+8=12）比 A→C→B→E→D（2+1+3+4=10）貴 — 貪心陷阱。"
   },
   {
    "after": 21,
-   "question": "现在 frontier 有 F(18) 和 G(15)。下一輪确定谁？这对 A→G 意味着什么？",
+   "question": "現在 frontier 有 F(18) 和 G(15)。下一輪確定誰？這對 A→G 意味着什麼？",
    "options": [
-    "G — d=15 最小；確定后最短路徑长度 15 底定",
-    "F — 因为它比较早被发现",
-    "两个同时確定",
-    "都不确定 — 算法已经结束了"
+    "G — d=15 最小；確定後最短路徑長度 15 底定",
+    "F — 因爲它比較早被發現",
+    "兩個同時確定",
+    "都不確定 — 算法已經結束了"
    ],
    "answer": 0,
-   "explain": "frontier 最小者先確定。G 確定后 d(G)=15 不再变 → 沿 prev 回溯得 A→C→B→E→D→G。演算法之后继续跑 F 只是为了求其他節點的 dist。",
-   "misconception": "以为要求出所有節點才知道 A→G 的答案 — 目标 G 一確定，答案就底定了。"
+   "explain": "frontier 最小者先確定。G 確定後 d(G)=15 不再變 → 沿 prev 回溯得 A→C→B→E→D→G。演算法之後繼續跑 F 只是爲了求其他節點的 dist。",
+   "misconception": "以爲要求出所有節點才知道 A→G 的答案 — 目標 G 一確定，答案就底定了。"
   }
  ]
 }

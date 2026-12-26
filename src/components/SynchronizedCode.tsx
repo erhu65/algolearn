@@ -144,7 +144,7 @@ export default function SynchronizedCode({
       )}
       <p className="mt-2 text-xs text-slate-500">
         {player &&
-          "播放上方模擬器時，高亮列會跟隨執行位置 — 對照「視覺化动作 ↔ 程式码」。"}
+          "播放上方模擬器時，高亮列會跟隨執行位置 — 對照「視覺化動作 ↔ 程式碼」。"}
         Python 範例請在本機執行（靜態網站不執行任意程式碼）；JS 範例在瀏覽器沙盒
         Worker 中安全執行，無法存取 DOM 或網路。
       </p>

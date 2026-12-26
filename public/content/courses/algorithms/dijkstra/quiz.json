@@ -6,7 +6,7 @@
     "question": "Dijkstra 演算法「不適用」於哪一類圖？",
     "options": ["邊權全為正整數的圖", "邊權含負數的圖", "稀疏圖", "有向圖"],
     "answer": "B",
-    "explain": "Dijkstra 的正確性依賴「已確定節點不會再被更新」，負權邊可能讓已確定節點后来被更短路徑追上，故不適用（應改用 Bellman–Ford）。"
+    "explain": "Dijkstra 的正確性依賴「已確定節點不會再被更新」，負權邊可能讓已確定節點後來被更短路徑追上，故不適用（應改用 Bellman–Ford）。"
   },
   {
     "id": "q2",
@@ -30,7 +30,7 @@
     "id": "q4",
     "type": "trace",
     "difficulty": "intermediate",
-    "question": "本課圖中，確定 A 與 C 之後（第三輪开始前），d(B) 是多少？",
+    "question": "本課圖中，確定 A 與 C 之後（第三輪開始前），d(B) 是多少？",
     "options": [],
     "answer": "3",
     "explain": "C 確定時鬆弛 B：min(4, d(C)+w(C,B)=2+1)=3，且 prev(B) 改為 C。"

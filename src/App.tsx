@@ -29,7 +29,7 @@ export default function App() {
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-[#0b0e14]/85">
         <div className="mx-auto flex max-w-[1600px] items-center justify-between px-4 py-3">
           <Link to="/" className="text-lg font-bold tracking-tight">
-            資料結構與演算法學習平台{" "}
+            資料結構與演算法學習平臺{" "}
             <span className="font-semibold text-indigo-500">AlgoLearn</span>
           </Link>
           <nav className="flex items-center gap-4 text-sm">

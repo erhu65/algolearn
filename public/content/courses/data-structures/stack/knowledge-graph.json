@@ -1,8 +1,8 @@
 {
-  "mermaid": "graph TD\n  st[\"Stack 堆叠\"] --> lifo[\"LIFO 后進先出\"]\n  st --> push[\"push 加到顶端\"]\n  st --> pop[\"pop 取走顶端\"]\n  st --> peek[\"peek 只看顶端\"]\n  push --> o1[\"O(1)：不搬动其他元素\"]\n  pop --> o1\n  peek --> o1\n  pop --> uf[\"underflow：空堆叠错误\"]\n  st --> arr[\"Array / Linked List 实作\"]\n  st --> app[\"undo / call stack / 浏览器\"]\n  st --> q[\"Queue（FIFO 对照）\"]\n  app --> rec[\"Recursion 呼叫堆叠\"]\n",
+  "mermaid": "graph TD\n  st[\"Stack 堆疊\"] --> lifo[\"LIFO 後進先出\"]\n  st --> push[\"push 加到頂端\"]\n  st --> pop[\"pop 取走頂端\"]\n  st --> peek[\"peek 只看頂端\"]\n  push --> o1[\"O(1)：不搬動其他元素\"]\n  pop --> o1\n  peek --> o1\n  pop --> uf[\"underflow：空堆疊錯誤\"]\n  st --> arr[\"Array / Linked List 實作\"]\n  st --> app[\"undo / call stack / 瀏覽器\"]\n  st --> q[\"Queue（FIFO 對照）\"]\n  app --> rec[\"Recursion 呼叫堆疊\"]\n",
   "clicks": [
-    { "label": "Stack 堆叠", "href": "https://youtu.be/YVN73MA6RY0" },
-    { "label": "Queue（FIFO 对照）", "href": "https://en.wikipedia.org/wiki/Queue_(abstract_data_type)" },
-    { "label": "Recursion 呼叫堆叠", "href": "https://en.wikipedia.org/wiki/Call_stack" }
+    { "label": "Stack 堆疊", "href": "https://youtu.be/YVN73MA6RY0" },
+    { "label": "Queue（FIFO 對照）", "href": "https://en.wikipedia.org/wiki/Queue_(abstract_data_type)" },
+    { "label": "Recursion 呼叫堆疊", "href": "https://en.wikipedia.org/wiki/Call_stack" }
   ]
 }

@@ -65,7 +65,7 @@ export default function StackSim() {
         </div>
         <p className="mt-2 text-xs text-slate-500">
           圖例：<span className="text-green-400">綠</span>＝在堆疊中、
-          <span className="text-amber-400">金</span>＝当前操作目标、
+          <span className="text-amber-400">金</span>＝當前操作目標、
           <span className="text-red-400">紅框</span>＝underflow
         </p>
         <div className="mt-4">

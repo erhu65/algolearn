@@ -3,54 +3,54 @@
     "id": "q1",
     "type": "mc",
     "difficulty": "beginner",
-    "question": "BFS 使用哪种资料结构维护 frontier？",
+    "question": "BFS 使用哪種資料結構維護 frontier？",
     "options": ["Stack", "Queue", "Heap", "Hash table"],
     "answer": "B",
-    "explain": "FIFO queue 让最先到达的节点先处理 → 按距离分层扩散；stack 是 DFS 用的。"
+    "explain": "FIFO queue 讓最先到達的節點先處理 → 按距離分層擴散；stack 是 DFS 用的。"
   },
   {
     "id": "q2",
     "type": "tf",
     "difficulty": "beginner",
-    "question": "DFS  guarantees 找到无权图的最短路徑。",
+    "question": "DFS  guarantees 找到無權圖的最短路徑。",
     "options": [],
     "answer": false,
-    "explain": "DFS 一路钻深，第一次拜訪某节点不保证最浅；无权最短路要用 BFS。"
+    "explain": "DFS 一路鑽深，第一次拜訪某節點不保證最淺；無權最短路要用 BFS。"
   },
   {
     "id": "q3",
     "type": "trace",
     "difficulty": "intermediate",
-    "question": "本课 7 节点图从 A 起 BFS 的拜訪顺序（逗号分隔）？",
+    "question": "本課 7 節點圖從 A 起 BFS 的拜訪順序（逗號分隔）？",
     "options": [],
     "answer": "A,B,C,E,D,G,F",
-    "explain": "queue 分层：A｜B,C｜E,D｜G,F → A,B,C,E,D,G,F。"
+    "explain": "queue 分層：A｜B,C｜E,D｜G,F → A,B,C,E,D,G,F。"
   },
   {
     "id": "q4",
     "type": "trace",
     "difficulty": "intermediate",
-    "question": "同一图从 A 起 DFS（邻接表顺序如课、push 时标记）的拜訪顺序？",
+    "question": "同一圖從 A 起 DFS（鄰接表順序如課、push 時標記）的拜訪順序？",
     "options": [],
     "answer": "A,C,E,F,D,G,B",
-    "explain": "stack 钻深：A→C→E→F 死路回头 D→G→B。"
+    "explain": "stack 鑽深：A→C→E→F 死路回頭 D→G→B。"
   },
   {
     "id": "q5",
     "type": "mc",
     "difficulty": "intermediate",
-    "question": "BFS 与 DFS 的时间复杂度？",
+    "question": "BFS 與 DFS 的時間複雜度？",
     "options": ["O(V·E)", "O(V+E)", "O(V log V)", "O(E log V)"],
     "answer": "B",
-    "explain": "每节点至多拜訪一次、每条边至多检查常数次 → Θ(V+E)。"
+    "explain": "每節點至多拜訪一次、每條邊至多檢查常數次 → Θ(V+E)。"
   },
   {
     "id": "q6",
     "type": "mc",
     "difficulty": "advanced",
-    "question": "图非常深（长路径、窄 frontier）且记忆体受限，优先选？",
-    "options": ["BFS（queue 宽度小）", "DFS（stack 深度＝路径长）", "两者相同", "视 branching factor 而定，无法判断"],
+    "question": "圖非常深（長路徑、窄 frontier）且記憶體受限，優先選？",
+    "options": ["BFS（queue 寬度小）", "DFS（stack 深度＝路徑長）", "兩者相同", "視 branching factor 而定，無法判斷"],
     "answer": "B",
-    "explain": "深窄图 DFS stack 深度只等于当前路径长；BFS queue 宽度随 branching 指数成长时 DFS 较省记忆。"
+    "explain": "深窄圖 DFS stack 深度只等於當前路徑長；BFS queue 寬度隨 branching 指數成長時 DFS 較省記憶。"
   }
 ]

@@ -13,8 +13,8 @@
   "learning_objectives": [
     "說明 BFS 用 queue、DFS 用 stack 的差異，以及 FIFO/LIFO 如何決定拜訪順序",
     "手跑同一張圖上 BFS 與 DFS 的完整拜訪順序",
-    "理解 BFS 在无權圖保證最短路徑、DFS 保證徹底探索的原因",
-    "分析两者的時間／空間複雜度並说出各自適用場景",
+    "理解 BFS 在無權圖保證最短路徑、DFS 保證徹底探索的原因",
+    "分析兩者的時間／空間複雜度並說出各自適用場景",
     "用 Python 與 JavaScript 實作 BFS 與 DFS（含迭代式 DFS）"
   ],
   "sections": ["video", "objectives", "concepts", "algorithm", "simulator", "lab", "complexity", "knowledge", "quiz", "notes", "further"],

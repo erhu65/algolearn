@@ -49,7 +49,7 @@ export default function PredictionChallenge({
   return (
     <div className="rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50/60 p-4 dark:border-indigo-800 dark:bg-indigo-950/20">
       <div className="mb-2 text-sm font-bold text-indigo-600 dark:text-indigo-300">
-        🔮 預測挑戰 — 先猜答案，再按「下一步」验证
+        🔮 預測挑戰 — 先猜答案，再按「下一步」驗證
       </div>
       <p className="mb-3 text-sm font-medium">{prediction.question}</p>
       <div className="grid gap-2 sm:grid-cols-2">
@@ -71,7 +71,7 @@ export default function PredictionChallenge({
       {picked != null && correct && (
         <div className="mt-3 rounded-lg bg-green-50 p-3 text-sm dark:bg-green-950/40">
           <p className="font-semibold text-green-700 dark:text-green-300">
-            ✅ 答对了！
+            ✅ 答對了！
           </p>
           <p className="mt-1 text-slate-700 dark:text-slate-200">
             {prediction.explain}
@@ -86,7 +86,7 @@ export default function PredictionChallenge({
       {picked != null && !correct && (
         <div className="mt-3 rounded-lg bg-rose-50 p-3 text-sm dark:bg-rose-950/40">
           <p className="font-semibold text-rose-600 dark:text-rose-300">
-            ❌ 再想想 — 按「上一步」回去观察，或选别的选项。
+            ❌ 再想想 — 按「上一步」回去觀察，或選別的選項。
           </p>
           {prediction.misconception && (
             <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
